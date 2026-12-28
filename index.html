@@ -1,0 +1,1481 @@
+<!doctype html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CU 안전상비의약품 다국어 안내</title>
+<style>
+/*
+Design concept candidates:
+1. CU purple storefront canopy & lime green fascia stripe — official CU Purple #693B97, CU Green #A5CF4C accent strip, rounded speech-bubble CU emblem, clean white medicine shelf cards on #F7F4FB.
+2. Clinical white-and-emerald pharmacy counter sign (previous version).
+3. Midnight neon 24h window sign.
+
+Chosen: (1) CU storefront canopy & medicine shelf. Immediately signals "this is an official, trustworthy guide provided by CU convenience store" to foreign workers and travelers in Ulsan Dong-gu and nationwide. High-contrast >=4.5:1 across light and dark modes, 9 languages in a smooth horizontal selector bar, crisp white frames around real package photos.
+*/
+
+:root {
+  --bg: #F7F4FB;
+  --surface: #FFFFFF;
+  --surface-alt: #EFE9F7;
+  --ink: #221633;
+  --ink-muted: #5A4B70;
+  --line: #DCCFF0;
+  --brand: #693B97;
+  --brand-dark: #492969;
+  --brand-light: #E9E1F5;
+  --brand-ink: #FFFFFF;
+  --cu-green: #A5CF4C;
+  --cu-green-ink: #223508;
+  --fever: #B02E2A;
+  --fever-bg: #FDECEB;
+  --digest: #2F6E1E;
+  --digest-bg: #EEF7DF;
+  --cold: #4E2D8C;
+  --cold-bg: #EFE9FA;
+  --patch: #8A4F0B;
+  --patch-bg: #FCF1DF;
+  --warn-bg: #FFF6E0;
+  --warn-ink: #5A3B00;
+  --warn-line: #E8C77B;
+  --danger-bg: #FDECEB;
+  --danger-ink: #7D1E1B;
+  --shadow: 0 2px 12px rgba(73, 41, 105, 0.09);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171021;
+    --surface: #221830;
+    --surface-alt: #2C203D;
+    --ink: #F5EFFB;
+    --ink-muted: #C4B4DA;
+    --line: #3C2D52;
+    --brand: #7C4FB0;
+    --brand-dark: #5A3485;
+    --brand-light: #35234C;
+    --brand-ink: #FFFFFF;
+    --cu-green: #A5CF4C;
+    --cu-green-ink: #1D2E05;
+    --fever: #F28B82;
+    --fever-bg: #3E1F20;
+    --digest: #B6E36E;
+    --digest-bg: #253414;
+    --cold: #CBB3F5;
+    --cold-bg: #2B2042;
+    --patch: #F0BC75;
+    --patch-bg: #392814;
+    --warn-bg: #352811;
+    --warn-ink: #F8D994;
+    --warn-line: #6C521D;
+    --danger-bg: #3E1F20;
+    --danger-ink: #F8B5AE;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.42);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding-bottom: calc(30px + env(safe-area-inset-bottom));
+}
+
+.topbar {
+  background: var(--brand);
+  color: var(--brand-ink);
+  padding: calc(16px + env(safe-area-inset-top)) 16px 14px;
+  position: relative;
+}
+
+.cu-stripe {
+  height: 5px;
+  background: var(--cu-green);
+  width: 100%;
+}
+
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cu-logo {
+  flex-shrink: 0;
+  width: 58px;
+  height: 44px;
+  display: block;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  opacity: 0.93;
+  line-height: 1.3;
+}
+
+.lang-scroll {
+  margin-top: 13px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.lang-scroll::-webkit-scrollbar { display: none; }
+
+.lang-row {
+  display: flex;
+  gap: 6px;
+  width: max-content;
+  padding-bottom: 2px;
+}
+
+.lang-btn {
+  appearance: none;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  background: rgba(255,255,255,0.13);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 0 13px;
+  white-space: nowrap;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+.lang-btn:active { transform: scale(0.96); }
+.lang-btn.active {
+  background: var(--cu-green);
+  color: var(--cu-green-ink);
+  border-color: var(--cu-green);
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 16px 0;
+}
+
+.rules-bar {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid var(--warn-line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rule-dot {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: inherit;
+}
+
+.tabs-wrap {
+  margin-top: 14px;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tabs-wrap::-webkit-scrollbar { display: none; }
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  padding-bottom: 2px;
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+.tab-btn:active { transform: scale(0.97); }
+.tab-btn.active {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-color: var(--brand);
+}
+
+.tab-count {
+  font-size: 12px;
+  opacity: 0.85;
+  font-weight: 600;
+}
+
+.search-row {
+  margin-top: 12px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 46px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  padding: 0 42px 0 14px;
+}
+.search-input::placeholder { color: var(--ink-muted); }
+.search-input:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: -1px;
+}
+
+.search-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+.search-clear.show { display: flex; }
+
+.grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rules-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+}
+
+@media (min-width: 960px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.med-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.med-photo-wrap {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.med-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.med-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cat-fever { color: var(--fever); background: var(--fever-bg); }
+.cat-digest { color: var(--digest); background: var(--digest-bg); }
+.cat-cold { color: var(--cold); background: var(--cold-bg); }
+.cat-patch { color: var(--patch); background: var(--patch-bg); }
+
+.pack-tag {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.med-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
+}
+
+.med-ko {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.med-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13.5px;
+}
+
+.med-line {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.med-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.med-warn {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.kid-badge {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--brand);
+  vertical-align: middle;
+}
+
+.show-btn {
+  margin-top: auto;
+  appearance: none;
+  border: 0;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+.show-btn:active { transform: scale(0.98); background: var(--brand-dark); }
+
+.empty-state {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.help-box {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.help-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--brand);
+}
+
+.help-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .help-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.call-link {
+  text-decoration: none;
+  min-height: 52px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+
+.call-link.emergency {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-color: transparent;
+}
+
+.call-num {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.footer-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.48;
+}
+
+.cu-foot-tag {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--brand);
+  letter-spacing: 0.01em;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(34, 22, 51, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+.modal-backdrop.open { display: flex; }
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: #FFFFFF;
+  color: #221633;
+  border-radius: 20px;
+  padding: 20px 20px 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+  border-top: 6px solid #A5CF4C;
+}
+
+.modal-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  color: #693B97;
+  margin-bottom: 10px;
+}
+
+.modal-photo-wrap {
+  background: #FFFFFF;
+  border: 1px solid #DCCFF0;
+  border-radius: 12px;
+  height: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin: 0 auto 12px;
+}
+
+.modal-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-ko-name {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.22;
+  color: #221633;
+  word-break: keep-all;
+}
+
+.modal-pack {
+  margin: 8px 0 12px;
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #EFE9F7;
+  color: #693B97;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.modal-en-name {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  color: #5A4B70;
+  font-weight: 600;
+}
+
+.modal-clerk-note {
+  background: #F7F4FB;
+  border: 1px solid #DCCFF0;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  color: #221633;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.modal-close {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: #693B97;
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <!-- CU speech-bubble badge mark -->
+      <svg class="cu-logo" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CU">
+        <path d="M18 8H102C109.7 8 116 14.3 116 22V62C116 69.7 109.7 76 102 76H70L54 87V76H18C10.3 76 4 69.7 4 62V22C4 14.3 10.3 8 18 8Z" fill="#FFFFFF" stroke="#A5CF4C" stroke-width="7"/>
+        <text x="60" y="54" text-anchor="middle" font-family="Pretendard, Arial Rounded MT Bold, Arial, sans-serif" font-size="40" font-weight="900" fill="#693B97" letter-spacing="-1.5">CU</text>
+      </svg>
+      <div class="brand-text">
+        <h1 class="brand-title" id="ui-title">CU OTC Medicine Guide</h1>
+        <p class="brand-sub" id="ui-subtitle">13 Official Safety Medicines · 24h Convenience Store</p>
+      </div>
+    </div>
+
+    <div class="lang-scroll">
+      <div class="lang-row" role="tablist" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        <button type="button" class="lang-btn" data-lang="vi">Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-lang="si">සිංහල</button>
+        <button type="button" class="lang-btn" data-lang="uz">Oʻzbekcha</button>
+        <button type="button" class="lang-btn" data-lang="id">Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="th">ไทย</button>
+        <button type="button" class="lang-btn" data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="cu-stripe" aria-hidden="true"></div>
+
+<main class="container">
+  <section class="rules-bar" id="ui-rules" aria-label="Important rules"></section>
+
+  <div class="tabs-wrap">
+    <div class="tabs" id="ui-tabs" role="tablist"></div>
+  </div>
+
+  <div class="search-row">
+    <input type="search" id="ui-search" class="search-input" autocomplete="off">
+    <button type="button" id="ui-search-clear" class="search-clear" aria-label="Clear">×</button>
+  </div>
+
+  <section class="grid" id="ui-grid" aria-live="polite"></section>
+
+  <section class="help-box">
+    <h2 class="help-title" id="ui-help-title">Emergency & Interpretation</h2>
+    <div class="help-actions">
+      <a class="call-link emergency" href="tel:119">
+        <span id="ui-call-119">Emergency / Ambulance</span>
+        <span class="call-num">119</span>
+      </a>
+      <a class="call-link" href="tel:1330">
+        <span id="ui-call-1330">Korea Travel Helpline (24h)</span>
+        <span class="call-num">1330</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="footer-note" id="ui-footer"></p>
+  <p class="cu-foot-tag">Nice to CU · 안전상비의약품 안내</p>
+</main>
+
+<div class="modal-backdrop" id="ui-modal" role="dialog" aria-modal="true" aria-labelledby="modal-ko-name">
+  <div class="modal-card">
+    <div class="modal-eyebrow" id="modal-eyebrow">Show this screen to the staff</div>
+    <div class="modal-photo-wrap">
+      <img class="modal-img" id="modal-img" src="" alt="">
+    </div>
+    <h2 class="modal-ko-name" id="modal-ko-name"></h2>
+    <div class="modal-pack" id="modal-pack"></div>
+    <p class="modal-en-name" id="modal-en-name"></p>
+    <div class="modal-clerk-note" id="modal-clerk-note"></div>
+    <button type="button" class="modal-close" id="modal-close">Close</button>
+  </div>
+</div>
+
+<script>
+const I18N = {
+  en: {
+    title: "CU OTC Medicine Guide",
+    subtitle: "13 Official Safety Medicines · Korean Convenience Stores",
+    rules: ["Limit: 1 pack per item per purchase", "No sales to children under 12", "Stock varies by store (24h registered)"],
+    cats: { all: "All", fever: "Fever & Pain", digest: "Digestion", cold: "Cold", patch: "Patches" },
+    searchPh: "Search symptom, name, or ingredient…",
+    lblIngredient: "Ingredient", lblUse: "For", kidTag: "Kids", showBtn: "Show to Staff",
+    modalEyebrow: "Show this screen to CU staff",
+    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClose: "Close", empty: "No matching medicines found.",
+    helpTitle: "Emergency & Interpretation", call119: "Emergency / Ambulance", call1330: "Korea Travel Helpline (24h)",
+    footer: "Source: Ministry of Health and Welfare, Korea (13 items, Mar 2026). Representative photos shown; stores sell designated pack sizes only. For reference only."
+  },
+  ja: {
+    title: "CU 常備薬ガイド",
+    subtitle: "安全常備医薬品 13品目 · 24時間登録店舗",
+    rules: ["1回の購入は1品目につき1個まで", "12歳未満のお子様への販売不可", "在庫は店舗により異なります"],
+    cats: { all: "すべて", fever: "解熱・鎮痛", digest: "消化剤", cold: "風邪薬", patch: "湿布" },
+    searchPh: "症状・薬名・成分で検索…",
+    lblIngredient: "主な成分", lblUse: "効能・用途", kidTag: "子ども用", showBtn: "店員に見せる",
+    modalEyebrow: "この画面をCU店員に見せてください",
+    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClose: "閉じる", empty: "該当する薬が見つかりません。",
+    helpTitle: "緊急連絡・通訳案内", call119: "救急・消防", call1330: "韓国観光案内電話 (24時間・日本語可)",
+    footer: "出典：韓国保健福祉部 指定 安全常備医薬品 13品目（2026年3月確認）。写真は代表パッケージです。本ガイドは参考用です。"
+  },
+  zh: {
+    title: "CU 常备药指南",
+    subtitle: "官方指定 13种安全常备药品 · 24小时登记门店",
+    rules: ["每次每人限购1种包装（1盒/1袋）", "禁止向未满12周岁儿童出售", "库存因门店而异"],
+    cats: { all: "全部", fever: "退烧止痛", digest: "消化药", cold: "感冒药", patch: "贴膏" },
+    searchPh: "搜索症状、药名或成分…",
+    lblIngredient: "主要成分", lblUse: "适用症状", kidTag: "儿童", showBtn: "给店员看",
+    modalEyebrow: "请将此画面展示给CU店员",
+    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClose: "关闭", empty: "未找到匹配的药品。",
+    helpTitle: "紧急求助与中文翻译", call119: "急救 / 火警", call1330: "韩国旅游咨询热线 (24小时·中文)",
+    footer: "来源：韩国保健福祉部指定 13种安全常备药品（2026年3月更新）。图片为代表包装，仅供参考。"
+  },
+  vi: {
+    title: "CU Thuốc thiết yếu",
+    subtitle: "13 loại thuốc an toàn tại cửa hàng CU 24h",
+    rules: ["Giới hạn: 1 hộp/gói mỗi loại mỗi lần", "Không bán cho trẻ dưới 12 tuổi", "Tồn kho tùy từng cửa hàng"],
+    cats: { all: "Tất cả", fever: "Hạ sốt & Đau", digest: "Tiêu hóa", cold: "Cảm cúm", patch: "Miếng dán" },
+    searchPh: "Tìm triệu chứng, tên thuốc…",
+    lblIngredient: "Thành phần", lblUse: "Công dụng", kidTag: "Trẻ em", showBtn: "Cho nhân viên xem",
+    modalEyebrow: "Đưa màn hình này cho nhân viên CU",
+    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClose: "Đóng", empty: "Không tìm thấy thuốc phù hợp.",
+    helpTitle: "Cấp cứu & Hỗ trợ thông dịch", call119: "Cấp cứu / Cứu thương", call1330: "Tổng đài Du lịch Hàn Quốc (24h)",
+    footer: "Nguồn: Bộ Y tế & Phúc lợi Hàn Quốc (13 mặt hàng, 03/2026). Ảnh bao bì minh họa, chỉ mang tính tham khảo."
+  },
+  si: {
+    title: "CU ඖෂධ මාර්ගෝපදේශය",
+    subtitle: "නිල ආරක්ෂිත ඖෂධ 13 · 24h CU වෙළඳසැල්",
+    rules: ["වරකට එක් වර්ගයකින් 1 පැකට්ටුවක් පමණි", "වයස 12ට අඩු දරුවන්ට විකිණීම තහනම්", "තොගය වෙළඳසැල අනුව වෙනස් වේ"],
+    cats: { all: "සියල්ල", fever: "උණ හා වේදනා", digest: "ආහාර දිරවීම", cold: "සෙම්ප්‍රතිශ්‍යාව", patch: "පැච්" },
+    searchPh: "රෝග ලක්ෂණ හෝ ඖෂධ සොයන්න…",
+    lblIngredient: "ප්‍රධාන ද්‍රව්‍ය", lblUse: "භාවිතය", kidTag: "ළමා", showBtn: "සේවකයාට පෙන්වන්න",
+    modalEyebrow: "මෙම තිරය CU සේවකයාට පෙන්වන්න",
+    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClose: "වසන්න", empty: "ගැලපෙන ඖෂධ හමු නොවීය.",
+    helpTitle: "හදිසි උපකාර සහ භාෂා සහාය", call119: "හදිසි / ගිලන් රථ", call1330: "කොරියා සංචාරක දුරකථන (24h)",
+    footer: "මූලාශ්‍රය: කොරියානු සෞඛ්‍ය අමාත්‍යාංශය (ඖෂධ 13). ඡායාරූප නියෝජිත ඇසුරුම් පමණි. තොරතුරු දැනගැනීම සඳහා පමණි."
+  },
+  uz: {
+    title: "CU Dori Qoʻllanmasi",
+    subtitle: "13 ta rasmiy xavfsiz dori · 24 soatlik CU doʻkoni",
+    rules: ["Har bir turidan 1 ta qadoq (cheklov)", "12 yoshgacha bolalarga sotilmaydi", "Zaxira doʻkonga qarab farq qiladi"],
+    cats: { all: "Barchasi", fever: "Isitma / Ogʻriq", digest: "Hazm qilish", cold: "Shamollash", patch: "Plastir" },
+    searchPh: "Alomat yoki dori nomini qidiring…",
+    lblIngredient: "Tarkibi", lblUse: "Maqsadi", kidTag: "Bolalar", showBtn: "Xodimga koʻrsatish",
+    modalEyebrow: "Bu ekranni CU xodimiga koʻrsating",
+    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClose: "Yopish", empty: "Mos dori topilmadi.",
+    helpTitle: "Favqulodda yordam va tarjima", call119: "Tez yordam", call1330: "Koreya Sayyohlik liniyasi (24h)",
+    footer: "Manba: Koreya Sogʻliqni saqlash vazirligi (13 ta dori, 2026). Rasmlar namuna qadoqdir. Faqat maʼlumot uchun."
+  },
+  id: {
+    title: "CU Panduan Obat OTC",
+    subtitle: "13 Obat Resmi · Toko CU 24 Jam Korea",
+    rules: ["Maksimal 1 kemasan per jenis per transaksi", "Tidak dijual untuk anak di bawah 12 tahun", "Stok berbeda di setiap toko"],
+    cats: { all: "Semua", fever: "Demam & Nyeri", digest: "Pencernaan", cold: "Flu / Pilek", patch: "Koyo" },
+    searchPh: "Cari gejala, nama, atau bahan…",
+    lblIngredient: "Kandungan", lblUse: "Untuk", kidTag: "Anak", showBtn: "Tunjukkan ke Staf",
+    modalEyebrow: "Tunjukkan layar ini ke staf CU",
+    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClose: "Tutup", empty: "Obat tidak ditemukan.",
+    helpTitle: "Darurat & Bantuan Bahasa", call119: "Darurat / Ambulans", call1330: "Hotline Wisata Korea (24 jam)",
+    footer: "Sumber: Kementerian Kesehatan Korea (13 item resmi, Mar 2026). Foto adalah kemasan representatif. Hanya untuk referensi."
+  },
+  th: {
+    title: "CU คู่มือยาสามัญฯ",
+    subtitle: "ยาจำเป็นอย่างเป็นทางการ 13 รายการ · ร้าน CU 24 ชม.",
+    rules: ["ซื้อได้ไม่เกิน 1 กล่อง/ซอง ต่อชนิดต่อครั้ง", "ห้ามจำหน่ายให้เด็กอายุต่ำกว่า 12 ปี", "สต็อกสินค้าขึ้นอยู่กับแต่ละสาขา"],
+    cats: { all: "ทั้งหมด", fever: "ลดไข้/แก้ปวด", digest: "ช่วยย่อย", cold: "แก้หวัด", patch: "แผ่นแปะ" },
+    searchPh: "ค้นหาอาการ ชื่อยา หรือตัวยา…",
+    lblIngredient: "ตัวยาสำคัญ", lblUse: "สำหรับ", kidTag: "เด็ก", showBtn: "ให้พนักงานดู",
+    modalEyebrow: "แสดงหน้าจอนี้ให้พนักงาน CU ดู",
+    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClose: "ปิด", empty: "ไม่พบยาที่ค้นหา",
+    helpTitle: "เหตุฉุกเฉินและล่ามภาษา", call119: "ฉุกเฉิน / รถพยาบาล", call1330: "สายด่วนท่องเที่ยวเกาหลี (24 ชม.)",
+    footer: "ที่มา: กระทรวงสาธารณสุขเกาหลี (13 รายการ, มี.ค. 2026) ภาพเป็นบรรจุภัณฑ์ตัวอย่าง ใช้เพื่ออ้างอิงเท่านั้น"
+  },
+  ru: {
+    title: "CU Гид по лекарствам",
+    subtitle: "13 официальных препаратов · Магазины CU 24/7",
+    rules: ["Лимит: 1 упаковка каждого вида за раз", "Не продаётся детям младше 12 лет", "Наличие зависит от магазина"],
+    cats: { all: "Все", fever: "Жар и боль", digest: "Пищеварение", cold: "Простуда", patch: "Пластыри" },
+    searchPh: "Поиск симптома или лекарства…",
+    lblIngredient: "Состав", lblUse: "Применение", kidTag: "Детям", showBtn: "Показать кассиру",
+    modalEyebrow: "Покажите этот экран сотруднику CU",
+    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClose: "Закрыть", empty: "Лекарства не найдены.",
+    helpTitle: "Экстренная помощь и перевод", call119: "Скорая / Спасатели", call1330: "Горячая линия Кореи (24/7, RU)",
+    footer: "Источник: Минздрав Кореи (13 позиций, март 2026). Фото носит ознакомительный характер. Не заменяет консультацию врача."
+  }
+};
+
+const MEDS = [
+  {
+    id: "tylenol-500", cat: "fever", kid: false, ko: "타이레놀정 500mg", packKo: "8정",
+    pack: { en:"8 tabs", ja:"8錠", zh:"8片", vi:"8 viên", si:"පෙති 8", uz:"8 dona", id:"8 tablet", th:"8 เม็ด", ru:"8 табл." },
+    name: {
+      en:"Tylenol 500mg", ja:"タイレノール 500mg", zh:"泰诺片 500mg", vi:"Tylenol 500mg",
+      si:"Tylenol 500mg", uz:"Tylenol 500mg", id:"Tylenol 500mg", th:"Tylenol 500mg", ru:"Tylenol 500 мг"
+    },
+    ingredient: {
+      en:"Acetaminophen 500mg", ja:"アセトアミノフェン 500mg", zh:"对乙酰氨基酚 500mg", vi:"Acetaminophen 500mg",
+      si:"Paracetamol / Acetaminophen 500mg", uz:"Paratsetamol 500mg", id:"Paracetamol 500mg", th:"พาราเซตามอล 500 มก.", ru:"Парацетамол 500 мг"
+    },
+    use: {
+      en:"Fever, headache, toothache, muscle/menstrual pain",
+      ja:"発熱、頭痛、歯痛、筋肉痛、生理痛",
+      zh:"退烧、头痛、牙痛、肌肉痛、痛经",
+      vi:"Hạ sốt, đau đầu, đau răng, đau cơ",
+      si:"උණ, හිසරදය, දත් කැක්කුම, මාංශ පේශි වේදනාව",
+      uz:"Isitma, bosh ogʻrigʻi, tish va mushak ogʻrigʻi",
+      id:"Demam, sakit kepala, sakit gigi, nyeri otot",
+      th:"ลดไข้ ปวดศีรษะ ปวดฟัน ปวดกล้ามเนื้อ",
+      ru:"Жар, головная, зубная и мышечная боль"
+    },
+    warn: {
+      en:"No alcohol. Do not combine with other acetaminophen drugs.",
+      ja:"飲酒不可・同成分薬との併用不可（肝障害の恐れ）。",
+      zh:"勿饮酒，避免与其他含对乙酰氨基酚药重复服用。",
+      vi:"Tránh rượu bia. Không dùng trùng thuốc acetaminophen.",
+      si:"මත්පැන් නොගන්න. වෙනත් Paracetamol ඖෂධ සමඟ නොගන්න.",
+      uz:"Alkogol bilan ichmang. Paratsetamolli boshqa dori bilan aralashtirmang.",
+      id:"Hindari alkohol & jangan digabung obat paracetamol lain.",
+      th:"งดแอลกอฮอล์ ห้ามทานซ้ำกับยาพาราเซตามอลอื่น",
+      ru:"Без алкоголя. Не сочетать с другими препаратами парацетамола."
+    }
+  },
+  {
+    id: "tylenol-160", cat: "fever", kid: false, ko: "타이레놀정 160mg", packKo: "8정",
+    pack: { en:"8 tabs", ja:"8錠", zh:"8片", vi:"8 viên", si:"පෙති 8", uz:"8 dona", id:"8 tablet", th:"8 เม็ด", ru:"8 табл." },
+    name: {
+      en:"Tylenol 160mg", ja:"タイレノール 160mg", zh:"泰诺片 160mg", vi:"Tylenol 160mg",
+      si:"Tylenol 160mg", uz:"Tylenol 160mg", id:"Tylenol 160mg", th:"Tylenol 160mg", ru:"Tylenol 160 мг"
+    },
+    ingredient: {
+      en:"Acetaminophen 160mg", ja:"アセトアミノフェン 160mg", zh:"对乙酰氨基酚 160mg", vi:"Acetaminophen 160mg",
+      si:"Paracetamol 160mg", uz:"Paratsetamol 160mg", id:"Paracetamol 160mg", th:"พาราเซตามอล 160 มก.", ru:"Парацетамол 160 мг"
+    },
+    use: {
+      en:"Lower-dose fever & pain relief (often discontinued in stores)",
+      ja:"低用量の解熱・鎮痛（※店舗により取扱終了）",
+      zh:"低剂量退烧止痛（部分门店可能无货）",
+      vi:"Hạ sốt, giảm đau liều thấp (có thể hết hàng)",
+      si:"අඩු මාත්‍රා උණ/වේදනා නාශකය (සමහර වෙළඳසැල්වල නැත)",
+      uz:"Past dozali isitma/ogʻriq dorisi (baʼzi doʻkonlarda yoʻq)",
+      id:"Dosis rendah demam/nyeri (mungkin kosong di toko)",
+      th:"ลดไข้/แก้ปวดขนาดต่ำ (บางสาขาอาจเลิกจำหน่าย)",
+      ru:"Низкая доза от жара/боли (может не быть в наличии)"
+    },
+    warn: {
+      en:"Production halted — ask staff for 500mg or syrup alternatives.",
+      ja:"生産終了品のため在庫がない場合があります。",
+      zh:"该规格已停产，可能缺货。",
+      vi:"Ngừng sản xuất — có thể hết hàng tại cửa hàng.",
+      si:"නිෂ්පාදනය නතර කර ඇත — තොග නැති විය හැක.",
+      uz:"Ishlab chiqarish toʻxtatilgan — doʻkonda boʻlmasligi mumkin.",
+      id:"Produksi dihentikan — stok mungkin tidak tersedia.",
+      th:"เลิกผลิตแล้ว อาจไม่มีสินค้าในร้าน",
+      ru:"Снято с производства — может отсутствовать."
+    }
+  },
+  {
+    id: "tylenol-80", cat: "fever", kid: true, ko: "어린이용 타이레놀정 80mg", packKo: "10정",
+    pack: { en:"10 tabs", ja:"10錠", zh:"10片", vi:"10 viên", si:"පෙති 10", uz:"10 dona", id:"10 tablet", th:"10 เม็ด", ru:"10 табл." },
+    name: {
+      en:"Children's Tylenol 80mg", ja:"子ども用タイレノール 80mg", zh:"儿童泰诺片 80mg", vi:"Tylenol Trẻ em 80mg",
+      si:"ළමා Tylenol 80mg", uz:"Bolalar Tylenol 80mg", id:"Tylenol Anak 80mg", th:"Tylenol เด็ก 80 มก.", ru:"Детский Tylenol 80 мг"
+    },
+    ingredient: {
+      en:"Acetaminophen 80mg", ja:"アセトアミノフェン 80mg", zh:"对乙酰氨基酚 80mg", vi:"Acetaminophen 80mg",
+      si:"Paracetamol 80mg", uz:"Paratsetamol 80mg", id:"Paracetamol 80mg", th:"พาราเซตามอล 80 มก.", ru:"Парацетамол 80 мг"
+    },
+    use: {
+      en:"Children's fever & mild pain (chewable)",
+      ja:"お子様の発熱・軽い痛み",
+      zh:"儿童退烧及轻度疼痛",
+      vi:"Hạ sốt, giảm đau cho trẻ em",
+      si:"දරුවන්ගේ උණ සහ වේදනාව",
+      uz:"Bolalar isitmasi va yengil ogʻrigʻi",
+      id:"Demam dan nyeri ringan anak",
+      th:"ลดไข้และบรรเทาปวดสำหรับเด็ก",
+      ru:"Жар и боль у детей"
+    },
+    warn: {
+      en:"Adult must buy. Production halted — syrup is usually available.",
+      ja:"保護者が購入してください。生産終了のため品切れ注意。",
+      zh:"须由家长购买。该规格停产，建议看混悬液。",
+      vi:"Người lớn phải mua. Có thể hết hàng.",
+      si:"වැඩිහිටියෙකු මිලදී ගන්න. තොග නැති විය හැක.",
+      uz:"Kattalar sotib olishi shart. Doʻkonda boʻlmasligi mumkin.",
+      id:"Harus dibeli orang dewasa. Stok mungkin kosong.",
+      th:"ผู้ใหญ่ต้องเป็นผู้ซื้อ อาจไม่มีในร้าน",
+      ru:"Покупка только взрослыми. Может не быть в наличии."
+    }
+  },
+  {
+    id: "tylenol-susp", cat: "fever", kid: true, ko: "어린이타이레놀현탁액", packKo: "100ml",
+    pack: { en:"100ml", ja:"100ml", zh:"100ml", vi:"100ml", si:"100ml", uz:"100ml", id:"100ml", th:"100ml", ru:"100 мл" },
+    name: {
+      en:"Children's Tylenol Liquid", ja:"子ども用タイレノール懸濁液", zh:"儿童泰诺退烧混悬液", vi:"Tylenol Trẻ em dạng lỏng",
+      si:"ළමා Tylenol දියර", uz:"Bolalar Tylenol siropi", id:"Tylenol Anak Cair", th:"Tylenol เด็ก ชนิดน้ำ", ru:"Детский Tylenol суспензия"
+    },
+    ingredient: {
+      en:"Acetaminophen (liquid)", ja:"アセトアミノフェン（液剤）", zh:"对乙酰氨基酚（口服液）", vi:"Acetaminophen (dạng lỏng)",
+      si:"Paracetamol (දියර)", uz:"Paratsetamol (suyuq)", id:"Paracetamol (cair)", th:"พาราเซตามอล (น้ำ)", ru:"Парацетамол (суспензия)"
+    },
+    use: {
+      en:"Fever & pain syrup for children (weight-based dosing)",
+      ja:"お子様用の液体解熱・鎮痛剤",
+      zh:"儿童液体退烧止痛药（按体重给药）",
+      vi:"Hạ sốt, giảm đau dạng lỏng cho trẻ",
+      si:"දරුවන්ට උණ හා වේදනා දියර",
+      uz:"Bolalar uchun isitma va ogʻriq siropi",
+      id:"Obat demam & nyeri cair untuk anak",
+      th:"ยาลดไข้แก้ปวดชนิดน้ำสำหรับเด็ก",
+      ru:"Сироп от жара и боли для детей"
+    },
+    warn: {
+      en:"Shake well before use. Adult must purchase.",
+      ja:"よく振ってから服用。保護者が購入してください。",
+      zh:"用前摇匀，须由家长购买。",
+      vi:"Lắc đều trước khi dùng. Người lớn mua.",
+      si:"භාවිතයට පෙර හොඳින් සොලවන්න. වැඩිහිටියෙකු මිලදී ගන්න.",
+      uz:"Ichishdan oldin chayqating. Kattalar sotib olishi shart.",
+      id:"Kocok dahulu. Harus dibeli orang dewasa.",
+      th:"เขย่าขวดก่อนใช้ ผู้ใหญ่ต้องเป็นผู้ซื้อ",
+      ru:"Взболтать перед применением. Покупка только взрослыми."
+    }
+  },
+  {
+    id: "brufen-syrup", cat: "fever", kid: true, ko: "어린이부루펜시럽", packKo: "80ml",
+    pack: { en:"80ml", ja:"80ml", zh:"80ml", vi:"80ml", si:"80ml", uz:"80ml", id:"80ml", th:"80ml", ru:"80 мл" },
+    name: {
+      en:"Children's Brufen Syrup", ja:"子ども用ブルフェンシロップ", zh:"儿童布洛芬糖浆", vi:"Siro Brufen Trẻ em",
+      si:"ළමා Brufen සිරප්", uz:"Bolalar Brufen siropi", id:"Sirup Brufen Anak", th:"Brufen เด็ก ชนิดน้ำเชื่อม", ru:"Детский Brufen сироп"
+    },
+    ingredient: {
+      en:"Ibuprofen (liquid)", ja:"イブプロフェン（液剤）", zh:"布洛芬（口服液）", vi:"Ibuprofen (dạng lỏng)",
+      si:"Ibuprofen (දියර)", uz:"Ibuprofen (sirop)", id:"Ibuprofen (cair)", th:"ไอบูโพรเฟน (น้ำ)", ru:"Ибупрофен (сироп)"
+    },
+    use: {
+      en:"Children's fever, pain, and inflammation",
+      ja:"お子様の発熱、痛み、炎症",
+      zh:"儿童退烧、止痛及抗炎",
+      vi:"Hạ sốt, giảm đau, kháng viêm cho trẻ",
+      si:"දරුවන්ගේ උණ, වේදනා හා ඉදිමුම",
+      uz:"Bolalarda isitma, ogʻriq va yalligʻlanish",
+      id:"Demam, nyeri & radang pada anak",
+      th:"ลดไข้ แก้ปวด และลดอักเสบสำหรับเด็ก",
+      ru:"Жар, боль и воспаление у детей"
+    },
+    warn: {
+      en:"Give after food if stomach is sensitive. Adult must buy.",
+      ja:"食後の服用が安心。保護者が購入してください。",
+      zh:"建议饭后服用，须由家长购买。",
+      vi:"Nên uống sau ăn. Người lớn mua.",
+      si:"ආහාර ගත් පසු දෙන්න. වැඩිහිටියෙකු මිලදී ගන්න.",
+      uz:"Ovqatdan keyin bering. Kattalar sotib olishi shart.",
+      id:"Berikan setelah makan. Dibeli orang dewasa.",
+      th:"ควรทานหลังอาหาร ผู้ใหญ่ต้องเป็นผู้ซื้อ",
+      ru:"Принимать после еды. Покупка только взрослыми."
+    }
+  },
+  {
+    id: "bearse", cat: "digest", kid: false, ko: "베아제정", packKo: "3정",
+    pack: { en:"3 tabs", ja:"3錠", zh:"3片", vi:"3 viên", si:"පෙති 3", uz:"3 dona", id:"3 tablet", th:"3 เม็ด", ru:"3 табл." },
+    name: {
+      en:"Bearse Tablets", ja:"ベアジェ錠", zh:"百胃舒消化片 (Bearse)", vi:"Viên tiêu hóa Bearse",
+      si:"Bearse පෙති", uz:"Bearse (hazm dorisi)", id:"Bearse Tablet", th:"Bearse ยาช่วยย่อย", ru:"Bearse (пищеварительное)"
+    },
+    ingredient: {
+      en:"Digestive enzymes & simethicone", ja:"消化酵素・シメチコン", zh:"消化酶、二甲硅油", vi:"Enzyme tiêu hóa & simethicone",
+      si:"දිරවීමේ එන්සයිම හා simethicone", uz:"Hazm fermentlari va simetikon", id:"Enzim pencernaan & simethicone", th:"เอนไซม์ช่วยย่อยและไซเมทิโคน", ru:"Ферменты и симетикон"
+    },
+    use: {
+      en:"Indigestion, overeating, bloating, gas",
+      ja:"消化不良、食べ過ぎ、胃もたれ、ガス",
+      zh:"消化不良、过食、胃胀气",
+      vi:"Khó tiêu, ăn quá no, đầy hơi",
+      si:"ආහාර නොදිරවීම, බඩ පිපුම, ගෑස්",
+      uz:"Ovqat hazm boʻlmasligi, shishish, gaz",
+      id:"Gangguan pencernaan, begah, kembung",
+      th:"อาหารไม่ย่อย ท้องอืด แน่นท้อง มีแก๊ส",
+      ru:"Несварение, переедание, вздутие"
+    },
+    warn: {
+      en:"Swallow whole with water (do not chew). Age 8+.",
+      ja:"噛まずに水で服用。7歳以下不可。",
+      zh:"整片吞服，勿咀嚼。7岁以下不宜。",
+      vi:"Nuốt nguyên viên, không nhai. Tránh trẻ ≤7 tuổi.",
+      si:"හපන්නේ නැතුව වතුරෙන් ගිලින්න. අවු. 7ට අඩු නොදෙන්න.",
+      uz:"Chaynamasdan suv bilan yuting. 7 yoshgacha mumkin emas.",
+      id:"Telan utuh dengan air. Tidak untuk anak ≤7 thn.",
+      th:"กลืนทั้งเม็ด ห้ามเคี้ยว ห้ามเด็กอายุ ≤7 ปี",
+      ru:"Глотать целиком, не разжёвывать. Не для детей ≤7 лет."
+    }
+  },
+  {
+    id: "dr-bearse", cat: "digest", kid: false, ko: "닥터베아제정", packKo: "3정",
+    pack: { en:"3 tabs", ja:"3錠", zh:"3片", vi:"3 viên", si:"පෙති 3", uz:"3 dona", id:"3 tablet", th:"3 เม็ด", ru:"3 табл." },
+    name: {
+      en:"Dr. Bearse Tablets", ja:"ドクターベアジェ錠", zh:"加强型百胃舒 (Dr. Bearse)", vi:"Dr. Bearse",
+      si:"Dr. Bearse පෙති", uz:"Dr. Bearse (kuchli)", id:"Dr. Bearse Tablet", th:"Dr. Bearse ยาช่วยย่อย", ru:"Dr. Bearse"
+    },
+    ingredient: {
+      en:"Enhanced digestive enzymes & UDCA", ja:"強化消化酵素・胆汁酸成分", zh:"强化消化酶、熊去氧胆酸", vi:"Enzyme tiêu hóa tăng cường",
+      si:"ශක්තිමත් දිරවීමේ එන්සයිම", uz:"Kuchaytirilgan hazm fermentlari", id:"Enzim pencernaan ekstra", th:"เอนไซม์ช่วยย่อยสูตรเข้มข้น", ru:"Усиленные ферменты и УДХК"
+    },
+    use: {
+      en:"Heavy or greasy meals, fullness, indigestion",
+      ja:"油っぽい食事後の消化不良、胃もたれ",
+      zh:"油腻饮食后消化不良、饱胀",
+      vi:"Khó tiêu sau bữa ăn nhiều dầu mỡ",
+      si:"බර/තෙල් සහිත ආහාර පසු නොදිරවීම",
+      uz:"Yogʻli/ogʻir ovqatdan keyin hazm qilish",
+      id:"Begah setelah makan berat/berminyak",
+      th:"แน่นท้องหลังมื้อหนักหรืออาหารมัน",
+      ru:"Тяжесть после жирной и плотной пищи"
+    },
+    warn: {
+      en:"Swallow whole with water. Not for children age 7 or under.",
+      ja:"噛まずに水で服用。7歳以下不可。",
+      zh:"整片吞服，7岁以下不宜。",
+      vi:"Nuốt nguyên viên. Không dùng cho trẻ ≤7 tuổi.",
+      si:"හපන්නේ නැතුව ගිලින්න. අවු. 7ට අඩු නොදෙන්න.",
+      uz:"Chaynamasdan yuting. 7 yoshgacha mumkin emas.",
+      id:"Telan utuh. Tidak untuk anak ≤7 thn.",
+      th:"กลืนทั้งเม็ด ห้ามเด็กอายุ ≤7 ปี",
+      ru:"Глотать целиком. Не для детей ≤7 лет."
+    }
+  },
+  {
+    id: "festal-gold", cat: "digest", kid: false, ko: "훼스탈골드정", packKo: "6정",
+    pack: { en:"6 tabs", ja:"6錠", zh:"6片", vi:"6 viên", si:"පෙති 6", uz:"6 dona", id:"6 tablet", th:"6 เม็ด", ru:"6 табл." },
+    name: {
+      en:"Festal Gold", ja:"フェスタルゴールド錠", zh:"乐消金装 (Festal Gold)", vi:"Festal Gold",
+      si:"Festal Gold පෙති", uz:"Festal Gold", id:"Festal Gold", th:"Festal Gold", ru:"Festal Gold"
+    },
+    ingredient: {
+      en:"Digestive enzymes & double gas relief", ja:"消化酵素・ガス除去強化", zh:"消化酶、双倍消胀成分", vi:"Enzyme tiêu hóa & giảm khí",
+      si:"දිරවීමේ එන්සයිම හා ගෑස් නාශක", uz:"Hazm fermentlari va gazga qarshi", id:"Enzim pencernaan & anti-kembung", th:"เอนไซม์ช่วยย่อยและลดแก๊ส 2 เท่า", ru:"Ферменты + усиленный симетикон"
+    },
+    use: {
+      en:"Bloating, excess gas, indigestion, overeating",
+      ja:"ガスによる張り、消化不良、食べ過ぎ",
+      zh:"胃胀气、消化不良、暴饮暴食",
+      vi:"Đầy hơi, chướng bụng, khó tiêu",
+      si:"බඩ පිපුම, ගෑස්, ආහාර නොදිරවීම",
+      uz:"Qorin dam boʻlishi, gaz, ovqat hazmi",
+      id:"Perut kembung, gas berlebih, begah",
+      th:"ท้องอืด มีแก๊ส อาหารไม่ย่อย",
+      ru:"Вздутие, газы, несварение"
+    },
+    warn: {
+      en:"Take after meals without chewing. Not for children under 7.",
+      ja:"食後に噛まずに服用。7歳未満不可。",
+      zh:"饭后整片吞服，7岁以下不宜。",
+      vi:"Uống sau ăn, không nhai.",
+      si:"ආහාර පසු හපන්නේ නැතුව ගන්න.",
+      uz:"Ovqatdan keyin chaynamasdan iching.",
+      id:"Diminum setelah makan, jangan dikunyah.",
+      th:"ทานหลังอาหาร ห้ามเคี้ยว",
+      ru:"После еды, не разжёвывая."
+    }
+  },
+  {
+    id: "festal-plus", cat: "digest", kid: false, ko: "훼스탈플러스정", packKo: "6정",
+    pack: { en:"6 tabs", ja:"6錠", zh:"6片", vi:"6 viên", si:"පෙති 6", uz:"6 dona", id:"6 tablet", th:"6 เม็ด", ru:"6 табл." },
+    name: {
+      en:"Festal Plus", ja:"フェスタルプラス錠", zh:"乐消加强 (Festal Plus)", vi:"Festal Plus",
+      si:"Festal Plus පෙති", uz:"Festal Plus", id:"Festal Plus", th:"Festal Plus", ru:"Festal Plus"
+    },
+    ingredient: {
+      en:"Digestive enzymes, simethicone & bile acid", ja:"消化酵素・シメチコン・胆汁酸", zh:"消化酶、二甲硅油、胆汁酸", vi:"Enzyme tiêu hóa & simethicone",
+      si:"දිරවීමේ එන්සයිම හා simethicone", uz:"Hazm fermentlari va simetikon", id:"Enzim pencernaan & simethicone", th:"เอนไซม์ช่วยย่อยและไซเมทิโคน", ru:"Ферменты, симетикон и желчные кислоты"
+    },
+    use: {
+      en:"Overeating, slow digestion, stomach fullness",
+      ja:"食べ過ぎ、消化促進、胃もたれ",
+      zh:"暴饮暴食、消化缓慢、腹胀",
+      vi:"Ăn quá no, khó tiêu, đầy hơi",
+      si:"අධික ආහාර, සෙමෙන් දිරවීම, බඩ පිපුම",
+      uz:"Koʻp ovqat yeyish, ogʻirlik, hazm",
+      id:"Kekenyangan, pencernaan lambat, begah",
+      th:"กินมากเกินไป ย่อยช้า แน่นท้อง",
+      ru:"Переедание, тяжесть в желудке"
+    },
+    warn: {
+      en:"Take after meals without chewing. Not for children under 7.",
+      ja:"食後に噛まずに服用。7歳未満不可。",
+      zh:"饭后整片吞服，7岁以下不宜。",
+      vi:"Uống sau ăn, không nhai.",
+      si:"ආහාර පසු හපන්නේ නැතුව ගන්න.",
+      uz:"Ovqatdan keyin chaynamasdan iching.",
+      id:"Diminum setelah makan, jangan dikunyah.",
+      th:"ทานหลังอาหาร ห้ามเคี้ยว",
+      ru:"После еды, не разжёвывая."
+    }
+  },
+  {
+    id: "pancol-a", cat: "cold", kid: false, ko: "판콜에이내복액", packKo: "30ml × 3병",
+    pack: { en:"30ml×3", ja:"30ml×3本", zh:"30ml×3瓶", vi:"3 chai×30ml", si:"බෝතල් 3", uz:"3×30ml", id:"3 botol", th:"3 ขวด", ru:"3×30 мл" },
+    name: {
+      en:"Pancol-A Oral Liquid", ja:"パンコールA 内服液", zh:"潘可尔A 感冒口服液", vi:"Dung dịch Pancol-A",
+      si:"Pancol-A සෙම්ප්‍රතිශ්‍යා දියර", uz:"Pancol-A (shamollash)", id:"Pancol-A Cair (Flu)", th:"Pancol-A ยาแก้หวัดน้ำ", ru:"Pancol-A (сироп от простуды)"
+    },
+    ingredient: {
+      en:"Acetaminophen & cold relief blend", ja:"アセトアミノフェン等の総合かぜ成分", zh:"对乙酰氨基酚等复方感冒成分", vi:"Acetaminophen & trị cảm",
+      si:"Paracetamol සහ සෙම්ප්‍රතිශ්‍යා සංයෝගය", uz:"Paratsetamol va shamollash aralashmasi", id:"Paracetamol & obat flu kombinasi", th:"พาราเซตามอลและยาแก้หวัดรวม", ru:"Парацетамол и комплекс от простуды"
+    },
+    use: {
+      en:"Early cold: runny nose, sore throat, fever, body ache",
+      ja:"かぜ初期（鼻水、のどの痛み、発熱、寒気）",
+      zh:"感冒初期：流鼻涕、喉咙痛、发烧、酸痛",
+      vi:"Cảm mới chớm: sổ mũi, đau họng, sốt",
+      si:"සෙම්ප්‍රතිශ්‍යාව: සොටු, උගුරේ වේදනාව, උණ",
+      uz:"Shamollash: tumov, tomoq ogʻrigʻi, isitma",
+      id:"Flu awal: pilek, sakit tenggorokan, demam",
+      th:"หวัดระยะแรก น้ำมูก เจ็บคอ มีไข้ ปวดเมื่อย",
+      ru:"Начало простуды: насморк, горло, жар"
+    },
+    warn: {
+      en:"May cause drowsiness. No alcohol or extra acetaminophen.",
+      ja:"眠気注意。飲酒・タイレノール等との併用不可。",
+      zh:"可能嗜睡。勿饮酒，勿与泰诺同服。",
+      vi:"Có thể buồn ngủ. Tránh rượu và Tylenol.",
+      si:"නිදිමත ඇති විය හැක. මත්පැන්/Tylenol සමඟ නොගන්න.",
+      uz:"Uyqu bosishi mumkin. Alkogol/Tylenol bilan ichmang.",
+      id:"Dapat menyebabkan kantuk. Hindari alkohol & paracetamol lain.",
+      th:"อาจง่วงนอน งดแอลกอฮอล์และยาพาราฯ อื่น",
+      ru:"Может вызывать сонливость. Без алкоголя и парацетамола."
+    }
+  },
+  {
+    id: "panpyrin-t", cat: "cold", kid: false, ko: "판피린티정", packKo: "3정",
+    pack: { en:"3 tabs", ja:"3錠", zh:"3片", vi:"3 viên", si:"පෙති 3", uz:"3 dona", id:"3 tablet", th:"3 เม็ด", ru:"3 табл." },
+    name: {
+      en:"Panpyrin T Tablets", ja:"パンピリンT錠", zh:"盘必林T 感冒片", vi:"Panpyrin T",
+      si:"Panpyrin T පෙති", uz:"Panpyrin T (tabletkalar)", id:"Panpyrin T Tablet", th:"Panpyrin T ยาแก้หวัดเม็ด", ru:"Panpyrin T (таблетки)"
+    },
+    ingredient: {
+      en:"Acetaminophen, chlorpheniramine, caffeine", ja:"アセトアミノフェン・抗ヒスタミン・カフェイン", zh:"对乙酰氨基酚、扑尔敏、咖啡因", vi:"Acetaminophen, chlorpheniramine",
+      si:"Paracetamol, chlorpheniramine, caffeine", uz:"Paratsetamol, xlorfeniramin, kofein", id:"Paracetamol, CTM, kafein", th:"พาราเซตามอล คลอร์เฟนิรามีน คาเฟอีน", ru:"Парацетамол, хлорфенирамин, кофеин"
+    },
+    use: {
+      en:"Cold symptoms: fever, chills, headache, runny nose",
+      ja:"かぜ諸症状（発熱、寒気、頭痛、鼻水）",
+      zh:"感冒症状：发热、畏寒、头痛、流涕",
+      vi:"Sốt, ớn lạnh, đau đầu, sổ mũi",
+      si:"උණ, සීතල, හිසරදය, සොටු ගැලීම",
+      uz:"Isitma, titroq, bosh ogʻrigʻi, tumov",
+      id:"Demam, meriang, sakit kepala, pilek",
+      th:"ไข้ หนาวสั่น ปวดศีรษะ น้ำมูกไหล",
+      ru:"Жар, озноб, головная боль, насморк"
+    },
+    warn: {
+      en:"May cause drowsiness. Avoid alcohol & other acetaminophen.",
+      ja:"眠気に注意。飲酒・同成分薬との併用不可。",
+      zh:"可能嗜睡。勿饮酒，勿与其他退烧药重复。",
+      vi:"Có thể buồn ngủ. Tránh rượu và thuốc trùng.",
+      si:"නිදිමත ඇති විය හැක. මත්පැන්/Tylenol සමඟ නොගන්න.",
+      uz:"Uyqu bosishi mumkin. Alkogol/Tylenol bilan ichmang.",
+      id:"Bisa bikin mengantuk. Hindari alkohol & paracetamol lain.",
+      th:"อาจง่วงนอน งดแอลกอฮอล์และยาพาราฯ อื่น",
+      ru:"Возможна сонливость. Без алкоголя и парацетамола."
+    }
+  },
+  {
+    id: "jeil-cool-pap", cat: "patch", kid: false, ko: "제일쿨파프", packKo: "4매",
+    pack: { en:"4 pcs", ja:"4枚", zh:"4贴", vi:"4 miếng", si:"කැබලි 4", uz:"4 dona", id:"4 lembar", th:"4 แผ่น", ru:"4 шт." },
+    name: {
+      en:"Jeil Cool Pap (Cooling)", ja:"ジェイルクールパップ（冷感）", zh:"第一冷感镇痛贴", vi:"Miếng dán lạnh Jeil Cool Pap",
+      si:"Jeil Cool Pap (සිසිල් පැච්)", uz:"Jeil Cool Pap (sovitish)", id:"Jeil Cool Pap (Dingin)", th:"Jeil Cool Pap (แผ่นเย็น)", ru:"Jeil Cool Pap (охлаждающий)"
+    },
+    ingredient: {
+      en:"Cooling hydrogel pain patch", ja:"冷感鎮痛・消炎パップ剤", zh:"冷感消炎镇痛贴", vi:"Miếng dán hydrogel làm mát",
+      si:"සිසිල් වේදනා නාශක පැච්", uz:"Sovituvchi ogʻriq qoldiruvchi plastir", id:"Koyo hidrogel dingin", th:"แผ่นเจลเย็นลดปวด", ru:"Охлаждающий гидрогель-пластырь"
+    },
+    use: {
+      en:"Bruises, sprains, swelling, acute muscle soreness",
+      ja:"打ち身、ねんざ、腫れ・熱感ある筋肉痛",
+      zh:"跌打损伤、扭伤、红肿发热肌肉酸痛",
+      vi:"Bầm tím, bong gân, sưng đau cơ",
+      si:"තැලීම්, උළුක්කු, ඉදිමුම, මාංශ පේශි වේදනාව",
+      uz:"Koʻkarish, choʻzilish, shish va mushak ogʻrigʻi",
+      id:"Memar, keseleo, bengkak, nyeri otot akut",
+      th:"ฟกช้ำ เคล็ดขัดยอก บวม ปวดกล้ามเนื้อ",
+      ru:"Ушибы, растяжения, отёк, острая боль"
+    },
+    warn: {
+      en:"External use only. Avoid wounds, eyes, and rashes.",
+      ja:"外用のみ。傷口・目の周り・かぶれは不可。",
+      zh:"仅限外用，避开伤口、眼周及湿疹。",
+      vi:"Chỉ dán ngoài da. Tránh vết thương hở.",
+      si:"බාහිර භාවිතයට පමණි. තුවාල මත නොඅලවන්න.",
+      uz:"Faqat tashqi foydalanish. Yaraga yopishtirmang.",
+      id:"Pemakaian luar. Hindari luka terbuka/ruam.",
+      th:"ใช้ภายนอกเท่านั้น ห้ามแปะแผลเปิด",
+      ru:"Только наружно. Не клеить на раны."
+    }
+  },
+  {
+    id: "sinsin-arex", cat: "patch", kid: false, ko: "신신파스아렉스", packKo: "4매",
+    pack: { en:"4 pcs", ja:"4枚", zh:"4贴", vi:"4 miếng", si:"කැබලි 4", uz:"4 dona", id:"4 lembar", th:"4 แผ่น", ru:"4 шт." },
+    name: {
+      en:"Sinsin Pas Arex (Hot & Cool)", ja:"シンシンパス アレックス（冷温）", zh:"新新贴 Arex (冷热双重)", vi:"Miếng dán Sinsin Pas Arex",
+      si:"Sinsin Pas Arex (සිසිල්/උණුසුම්)", uz:"Sinsin Pas Arex (issiq-sovuq)", id:"Sinsin Pas Arex", th:"Sinsin Pas Arex (เย็น-ร้อน)", ru:"Sinsin Pas Arex (охл./согр.)"
+    },
+    ingredient: {
+      en:"Methyl salicylate & menthol", ja:"サリチル酸メチル・メントール", zh:"水杨酸甲酯、薄荷醇", vi:"Methyl salicylate & menthol",
+      si:"Methyl salicylate සහ menthol", uz:"Metil salitsilat va mentol", id:"Metil salisilat & mentol", th:"เมทิลซาลิไซเลตและเมนทอล", ru:"Метилсалицилат и ментол"
+    },
+    use: {
+      en:"Stiff shoulders, backache, muscle & joint pain",
+      ja:"肩こり、腰痛、筋肉痛、関節痛",
+      zh:"肩颈僵硬、腰痛、肌肉关节痛",
+      vi:"Đau vai gáy, đau lưng, đau khớp",
+      si:"උරහිස්/කොන්දේ වේදනාව, සන්ධි වේදනාව",
+      uz:"Yelka, bel, mushak va boʻgʻim ogʻrigʻi",
+      id:"Pegal bahu, sakit pinggang, nyeri sendi",
+      th:"ปวดไหล่ ปวดหลัง ปวดกล้ามเนื้อและข้อ",
+      ru:"Боль в шее, спине, мышцах и суставах"
+    },
+    warn: {
+      en:"Strong sensation — remove if skin stings. Avoid wounds.",
+      ja:"刺激あり。痛みやかゆみが出たらすぐ剥がしてください。",
+      zh:"冷热刺激感较强，红痒请立即撕下。避开伤口。",
+      vi:"Có cảm giác nóng/lạnh mạnh; gỡ ra nếu rát.",
+      si:"දැඩි සංවේදීතාව — කැසීමක්/රතු වීමක් නම් ගලවන්න.",
+      uz:"Kuchli taʼsir — qichishsa yoki achishsa oling.",
+      id:"Sensasi kuat — lepas jika perih/merah.",
+      th:"ความรู้สึกร้อน/เย็นแรง แสบผิวให้ลอกออกทันที",
+      ru:"Сильный эффект — снимите при жжении."
+    }
+  }
+];
+
+function detectLang() {
+  try {
+    const saved = sessionStorage.getItem("otc_lang");
+    if (saved && I18N[saved]) return saved;
+  } catch (e) {}
+  const nav = (navigator.language || "en").toLowerCase();
+  for (const code of ["ja","zh","vi","si","uz","id","th","ru"]) {
+    if (nav.startsWith(code)) return code;
+  }
+  return "en";
+}
+
+let lang = detectLang();
+let activeCat = "all";
+let query = "";
+
+function setLang(next) {
+  lang = next;
+  try { sessionStorage.setItem("otc_lang", next); } catch (e) {}
+  document.documentElement.lang = next;
+  renderAll();
+}
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function renderRules(t) {
+  const wrap = document.getElementById("ui-rules");
+  wrap.replaceChildren();
+  t.rules.forEach((msg) => {
+    const row = el("div", "rule-item");
+    row.innerHTML = '<svg class="rule-dot" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M10 6v4.8M10 13.7v.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    row.appendChild(el("span", "", msg));
+    wrap.appendChild(row);
+  });
+}
+
+function renderTabs(t) {
+  const wrap = document.getElementById("ui-tabs");
+  wrap.replaceChildren();
+  ["all", "fever", "digest", "cold", "patch"].forEach((cat) => {
+    const count = cat === "all" ? MEDS.length : MEDS.filter((m) => m.cat === cat).length;
+    const btn = el("button", "tab-btn" + (activeCat === cat ? " active" : ""));
+    btn.type = "button";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", activeCat === cat ? "true" : "false");
+    btn.appendChild(el("span", "", t.cats[cat]));
+    btn.appendChild(el("span", "tab-count", String(count)));
+    btn.addEventListener("click", () => {
+      activeCat = cat;
+      renderTabs(I18N[lang]);
+      renderGrid(I18N[lang]);
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function openModal(med) {
+  const t = I18N[lang];
+  const img = document.getElementById("modal-img");
+  img.src = "img/" + med.id + ".jpg";
+  img.alt = med.ko;
+  document.getElementById("modal-eyebrow").textContent = t.modalEyebrow;
+  document.getElementById("modal-ko-name").textContent = med.ko;
+  document.getElementById("modal-pack").textContent = med.packKo + " · " + med.pack[lang];
+  document.getElementById("modal-en-name").textContent = med.name[lang];
+  document.getElementById("modal-clerk-note").textContent = t.modalClerk;
+  document.getElementById("modal-close").textContent = t.modalClose;
+  document.getElementById("ui-modal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("ui-modal").classList.remove("open");
+}
+
+function renderGrid(t) {
+  const grid = document.getElementById("ui-grid");
+  grid.replaceChildren();
+  const q = query.trim().toLowerCase();
+  const list = MEDS.filter((m) => {
+    if (activeCat !== "all" && m.cat !== activeCat) return false;
+    if (!q) return true;
+    const hay = [
+      m.ko, m.name.en, m.name[lang],
+      m.use.en, m.use[lang],
+      m.ingredient.en, m.ingredient[lang]
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (!list.length) {
+    const empty = el("div", "empty-state", t.empty);
+    empty.style.gridColumn = "1 / -1";
+    grid.appendChild(empty);
+    return;
+  }
+
+  list.forEach((m) => {
+    const card = el("article", "med-card");
+
+    const head = el("div", "med-head");
+    head.appendChild(el("span", "cat-pill cat-" + m.cat, t.cats[m.cat]));
+    head.appendChild(el("span", "pack-tag", m.pack[lang]));
+    card.appendChild(head);
+
+    const photoWrap = el("div", "med-photo-wrap");
+    const img = document.createElement("img");
+    img.className = "med-img";
+    img.src = "img/" + m.id + ".jpg";
+    img.alt = m.ko;
+    img.loading = "lazy";
+    photoWrap.appendChild(img);
+    photoWrap.addEventListener("click", () => openModal(m));
+    card.appendChild(photoWrap);
+
+    const titleWrap = el("div");
+    const h = el("h2", "med-title", m.name[lang]);
+    if (m.kid) h.appendChild(el("span", "kid-badge", t.kidTag));
+    titleWrap.appendChild(h);
+    titleWrap.appendChild(el("p", "med-ko", m.ko + " · " + m.packKo));
+    card.appendChild(titleWrap);
+
+    const meta = el("div", "med-meta");
+    const ing = el("div", "med-line");
+    ing.appendChild(el("span", "med-label", t.lblIngredient));
+    ing.appendChild(el("span", "", m.ingredient[lang]));
+    meta.appendChild(ing);
+
+    const use = el("div", "med-line");
+    use.appendChild(el("span", "med-label", t.lblUse));
+    use.appendChild(el("span", "", m.use[lang]));
+    meta.appendChild(use);
+    card.appendChild(meta);
+
+    card.appendChild(el("div", "med-warn", m.warn[lang]));
+
+    const btn = el("button", "show-btn", t.showBtn);
+    btn.type = "button";
+    btn.addEventListener("click", () => openModal(m));
+    card.appendChild(btn);
+
+    grid.appendChild(card);
+  });
+}
+
+function renderAll() {
+  const t = I18N[lang];
+  document.getElementById("ui-title").textContent = t.title;
+  document.getElementById("ui-subtitle").textContent = t.subtitle;
+  document.getElementById("ui-search").placeholder = t.searchPh;
+  document.getElementById("ui-help-title").textContent = t.helpTitle;
+  document.getElementById("ui-call-119").textContent = t.call119;
+  document.getElementById("ui-call-1330").textContent = t.call1330;
+  document.getElementById("ui-footer").textContent = t.footer;
+
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+
+  renderRules(t);
+  renderTabs(t);
+  renderGrid(t);
+}
+
+document.querySelectorAll(".lang-btn").forEach((b) => {
+  b.addEventListener("click", () => setLang(b.dataset.lang));
+});
+
+const searchInput = document.getElementById("ui-search");
+const clearBtn = document.getElementById("ui-search-clear");
+searchInput.addEventListener("input", () => {
+  query = searchInput.value;
+  clearBtn.classList.toggle("show", query.length > 0);
+  renderGrid(I18N[lang]);
+});
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  query = "";
+  clearBtn.classList.remove("show");
+  renderGrid(I18N[lang]);
+  searchInput.focus();
+});
+
+document.getElementById("modal-close").addEventListener("click", closeModal);
+document.getElementById("ui-modal").addEventListener("click", (e) => {
+  if (e.target.id === "ui-modal") closeModal();
+});
+
+renderAll();
+</script>
+</body>
+</html>
