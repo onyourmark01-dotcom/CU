@@ -111,14 +111,29 @@ button { font-family: inherit; }
 .brand-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
-.cu-logo {
+.cu-logo-badge {
   flex-shrink: 0;
-  width: 60px;
-  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  padding: 6px 7px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
+}
+.cu-logo-img {
   display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 360px) {
+  .brand-row { gap: 8px; }
+  .cu-logo-badge { width: 80px; padding: 5px 6px; border-radius: 12px; }
+  .brand-title { font-size: 17.5px; }
 }
 
 .brand-text { min-width: 0; }
@@ -126,6 +141,7 @@ button { font-family: inherit; }
 .brand-title {
   margin: 0;
   font-size: 20px;
+  word-break: keep-all;
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1.18;
@@ -978,11 +994,10 @@ button { font-family: inherit; }
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand-row">
-      <!-- CU speech-bubble badge mark -->
-      <svg class="cu-logo" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CU">
-        <path d="M18 8H102C109.7 8 116 14.3 116 22V62C116 69.7 109.7 76 102 76H70L54 87V76H18C10.3 76 4 69.7 4 62V22C4 14.3 10.3 8 18 8Z" fill="#FFFFFF" stroke="#A5CF4C" stroke-width="7"/>
-        <text x="60" y="54" text-anchor="middle" font-family="Pretendard, Arial Rounded MT Bold, Arial, sans-serif" font-size="40" font-weight="900" fill="#693B97" letter-spacing="-1.5">CU</text>
-      </svg>
+      <!-- Nice to CU official logo in a white badge -->
+      <div class="cu-logo-badge">
+        <img class="cu-logo-img" src="img/nice-to-cu.png" alt="Nice to CU" width="385" height="81">
+      </div>
       <div class="brand-text">
         <h1 class="brand-title" id="ui-title">CU 안전상비의약품 안내</h1>
         <p class="brand-sub" id="ui-subtitle"></p>
