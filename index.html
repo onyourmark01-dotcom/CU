@@ -1,47 +1,44 @@
 <!doctype html>
-<html lang="en" data-wide>
+<html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CU 안전상비의약품 다국어 안내</title>
 <style>
 /*
-Design concept candidates:
-1. CU purple storefront canopy & lime green fascia stripe — official CU Purple #693B97, CU Green #A5CF4C accent strip, rounded speech-bubble CU emblem, clean white medicine shelf cards on #F7F4FB.
-2. Clinical white-and-emerald pharmacy counter sign (previous version).
-3. Midnight neon 24h window sign.
-
-Chosen: (1) CU storefront canopy & medicine shelf. Immediately signals "this is an official, trustworthy guide provided by CU convenience store" to foreign workers and travelers in Ulsan Dong-gu and nationwide. High-contrast >=4.5:1 across light and dark modes, 9 languages in a smooth horizontal selector bar, crisp white frames around real package photos.
+Concept: "한눈에 고르는 매장 도우미" — CU purple #693B97 + lime #A5CF4C,
+friendly greeting, big 3-step guide, emoji symptom cards, photo-first medicine
+cards with big price badges, and a huge "show to staff" button.
+Works fully offline (no CDN / no external requests).
 */
 
 :root {
   --bg: #F7F4FB;
   --surface: #FFFFFF;
-  --surface-alt: #EFE9F7;
+  --surface-alt: #F1EBF8;
   --ink: #221633;
   --ink-muted: #5A4B70;
-  --line: #DCCFF0;
+  --line: #E1D5F1;
   --brand: #693B97;
-  --brand-dark: #492969;
-  --brand-light: #E9E1F5;
+  --brand-dark: #4C286E;
   --brand-ink: #FFFFFF;
   --cu-green: #A5CF4C;
-  --cu-green-ink: #223508;
-  --fever: #B02E2A;
-  --fever-bg: #FDECEB;
-  --digest: #2F6E1E;
-  --digest-bg: #EEF7DF;
-  --cold: #4E2D8C;
-  --cold-bg: #EFE9FA;
-  --patch: #8A4F0B;
-  --patch-bg: #FCF1DF;
-  --warn-bg: #FFF6E0;
-  --warn-ink: #5A3B00;
-  --warn-line: #E8C77B;
+  --cu-green-ink: #1E3005;
   --danger-bg: #FDECEB;
   --danger-ink: #7D1E1B;
+  --warn-bg: #FFF7E0;
+  --warn-ink: #5A3B00;
+  --warn-line: #EBCB7E;
+  --rules-bg: #FFF9EA;
   --shadow: 0 2px 12px rgba(73, 41, 105, 0.09);
-  --radius: 14px;
+  --shadow-big: 0 6px 18px rgba(73, 41, 105, 0.20);
+
+  --st-all-bg: #F0E7FA; --st-all-ink: #4B2377; --st-all-accent: #693B97;
+  --st-fever-bg: #FFEDEA; --st-fever-ink: #8E211B; --st-fever-accent: #B3372F;
+  --st-digest-bg: #EEF8DE; --st-digest-ink: #2A5A12; --st-digest-accent: #3A7A1C;
+  --st-cold-bg: #EEE9FB; --st-cold-ink: #40258C; --st-cold-accent: #5B3DB5;
+  --st-patch-bg: #FCF1DE; --st-patch-ink: #7A440A; --st-patch-accent: #9A5B12;
+  --st-kids-bg: #E0F4F8; --st-kids-ink: #0A5569; --st-kids-accent: #0E7490;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -50,28 +47,28 @@ Chosen: (1) CU storefront canopy & medicine shelf. Immediately signals "this is 
     --surface: #221830;
     --surface-alt: #2C203D;
     --ink: #F5EFFB;
-    --ink-muted: #C4B4DA;
+    --ink-muted: #C6B7DC;
     --line: #3C2D52;
     --brand: #7C4FB0;
-    --brand-dark: #5A3485;
-    --brand-light: #35234C;
+    --brand-dark: #9A6ECF;
     --brand-ink: #FFFFFF;
     --cu-green: #A5CF4C;
     --cu-green-ink: #1D2E05;
-    --fever: #F28B82;
-    --fever-bg: #3E1F20;
-    --digest: #B6E36E;
-    --digest-bg: #253414;
-    --cold: #CBB3F5;
-    --cold-bg: #2B2042;
-    --patch: #F0BC75;
-    --patch-bg: #392814;
+    --danger-bg: #3E1F20;
+    --danger-ink: #F8B5AE;
     --warn-bg: #352811;
     --warn-ink: #F8D994;
     --warn-line: #6C521D;
-    --danger-bg: #3E1F20;
-    --danger-ink: #F8B5AE;
+    --rules-bg: #2B2210;
     --shadow: 0 2px 12px rgba(0, 0, 0, 0.42);
+    --shadow-big: 0 6px 18px rgba(0, 0, 0, 0.55);
+
+    --st-all-bg: #33234A; --st-all-ink: #E3D2F8;
+    --st-fever-bg: #3E1F20; --st-fever-ink: #FFB4AC;
+    --st-digest-bg: #263415; --st-digest-ink: #C7EB96;
+    --st-cold-bg: #2B2042; --st-cold-ink: #CBB3F5;
+    --st-patch-bg: #392814; --st-patch-ink: #F0BC75;
+    --st-kids-bg: #123541; --st-kids-ink: #8FD7EA;
   }
 }
 
@@ -82,8 +79,8 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  line-height: 1.48;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans KR", sans-serif;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -91,8 +88,10 @@ body {
   padding-bottom: calc(30px + env(safe-area-inset-bottom));
 }
 
+button { font-family: inherit; }
+
 .topbar {
-  background: var(--brand);
+  background: radial-gradient(circle at 92% -30%, rgba(165, 207, 76, 0.32), transparent 48%), var(--brand);
   color: var(--brand-ink);
   padding: calc(16px + env(safe-area-inset-top)) 16px 14px;
   position: relative;
@@ -117,32 +116,42 @@ body {
 
 .cu-logo {
   flex-shrink: 0;
-  width: 58px;
-  height: 44px;
+  width: 60px;
+  height: 46px;
   display: block;
 }
 
-.brand-text {
-  min-width: 0;
-}
+.brand-text { min-width: 0; }
 
 .brand-title {
   margin: 0;
-  font-size: 19px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 900;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .brand-sub {
   margin: 3px 0 0;
   font-size: 12.5px;
-  opacity: 0.93;
+  font-weight: 600;
+  opacity: 0.94;
   line-height: 1.3;
 }
 
+.greeting {
+  margin: 12px 0 0;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
 .lang-scroll {
-  margin-top: 13px;
+  margin-top: 12px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -151,130 +160,190 @@ body {
 
 .lang-row {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   width: max-content;
   padding-bottom: 2px;
 }
 
 .lang-btn {
   appearance: none;
-  border: 1.5px solid rgba(255,255,255,0.45);
-  background: rgba(255,255,255,0.13);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.13);
   color: #FFFFFF;
   font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  min-height: 40px;
-  border-radius: 999px;
-  cursor: pointer;
-  padding: 0 13px;
-  white-space: nowrap;
-  transition: transform 0.08s ease, background 0.15s ease;
-}
-
-.lang-btn:active { transform: scale(0.96); }
-.lang-btn.active {
-  background: var(--cu-green);
-  color: var(--cu-green-ink);
-  border-color: var(--cu-green);
-}
-
-.container {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 14px 16px 0;
-}
-
-.rules-bar {
-  background: var(--warn-bg);
-  color: var(--warn-ink);
-  border: 1px solid var(--warn-line);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 6px;
   font-size: 13.5px;
-  font-weight: 600;
-}
-
-.rule-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.rule-dot {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: inherit;
-}
-
-.tabs-wrap {
-  margin-top: 14px;
-  min-width: 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.tabs-wrap::-webkit-scrollbar { display: none; }
-
-.tabs {
-  display: flex;
-  gap: 8px;
-  width: max-content;
-  padding-bottom: 2px;
-}
-
-.tab-btn {
-  appearance: none;
-  border: 1.5px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   min-height: 44px;
-  padding: 0 14px;
   border-radius: 999px;
   cursor: pointer;
+  padding: 0 14px;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   transition: transform 0.08s ease, background 0.15s ease;
 }
+.lang-btn:active { transform: scale(0.96); }
+.lang-btn.active {
+  background: var(--cu-green);
+  color: var(--cu-green-ink);
+  border-color: var(--cu-green);
+}
+.lang-btn .flag { font-size: 17px; line-height: 1; }
 
-.tab-btn:active { transform: scale(0.97); }
-.tab-btn.active {
-  background: var(--brand);
-  color: var(--brand-ink);
-  border-color: var(--brand);
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 14px 0;
 }
 
-.tab-count {
+/* ---------- 3-step guide ---------- */
+.steps {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 6px;
+  box-shadow: var(--shadow);
+}
+
+.step {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  padding: 0 2px;
+}
+
+.step-ic { font-size: 26px; line-height: 1.1; }
+
+.step-tx {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.step-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--brand);
+  opacity: 0.55;
+  padding-bottom: 16px;
+}
+
+/* ---------- symptom filter cards ---------- */
+.filters {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.filter-card {
+  position: relative;
+  appearance: none;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  padding: 12px 12px 11px;
+  min-height: 92px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font: inherit;
+  background: var(--f-bg);
+  color: var(--f-ink);
+  transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.filter-card:active { transform: scale(0.97); }
+.filter-all    { --f-bg: var(--st-all-bg);    --f-ink: var(--st-all-ink);    --f-accent: var(--st-all-accent); }
+.filter-fever  { --f-bg: var(--st-fever-bg);  --f-ink: var(--st-fever-ink);  --f-accent: var(--st-fever-accent); }
+.filter-digest { --f-bg: var(--st-digest-bg); --f-ink: var(--st-digest-ink); --f-accent: var(--st-digest-accent); }
+.filter-cold   { --f-bg: var(--st-cold-bg);   --f-ink: var(--st-cold-ink);   --f-accent: var(--st-cold-accent); }
+.filter-patch  { --f-bg: var(--st-patch-bg);  --f-ink: var(--st-patch-ink);  --f-accent: var(--st-patch-accent); }
+.filter-kids   { --f-bg: var(--st-kids-bg);   --f-ink: var(--st-kids-ink);   --f-accent: var(--st-kids-accent); }
+
+.filter-card.active {
+  background: var(--f-accent);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-big);
+}
+.filter-emoji { font-size: 30px; line-height: 1; }
+.filter-label {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.22;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.filter-count {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: inherit;
   font-size: 12px;
-  opacity: 0.85;
-  font-weight: 600;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.filter-card.active .filter-count {
+  background: rgba(255, 255, 255, 0.26);
+  color: #FFFFFF;
 }
 
+@media (min-width: 640px) {
+  .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .filters { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .filter-card { min-height: 104px; }
+}
+
+/* ---------- search ---------- */
 .search-row {
   margin-top: 12px;
   position: relative;
 }
 
+.search-ico {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  pointer-events: none;
+}
+
 .search-input {
   width: 100%;
-  min-height: 46px;
+  min-height: 48px;
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-size: 15px;
-  padding: 0 42px 0 14px;
+  padding: 0 44px 0 42px;
 }
 .search-input::placeholder { color: var(--ink-muted); }
 .search-input:focus {
@@ -284,61 +353,78 @@ body {
 
 .search-clear {
   position: absolute;
-  right: 4px;
+  right: 5px;
   top: 50%;
   transform: translateY(-50%);
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border: 0;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 18px;
+  font-size: 17px;
   cursor: pointer;
   display: none;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 999px;
 }
 .search-clear.show { display: flex; }
 
+/* ---------- medicine cards ---------- */
 .grid {
-  margin-top: 14px;
+  margin-top: 12px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 14px;
 }
 
-@media (min-width: 680px) {
+@media (min-width: 700px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rules-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 }
-
-@media (min-width: 960px) {
+@media (min-width: 1000px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .med-card {
+  --m-bg: var(--st-all-bg);
+  --m-ink: var(--st-all-ink);
+  --m-accent: var(--st-all-accent);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px;
+  border-radius: 22px;
   box-shadow: var(--shadow);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
+.med-card.cat-fever  { --m-bg: var(--st-fever-bg);  --m-ink: var(--st-fever-ink);  --m-accent: var(--st-fever-accent); }
+.med-card.cat-digest { --m-bg: var(--st-digest-bg); --m-ink: var(--st-digest-ink); --m-accent: var(--st-digest-accent); }
+.med-card.cat-cold   { --m-bg: var(--st-cold-bg);   --m-ink: var(--st-cold-ink);   --m-accent: var(--st-cold-accent); }
+.med-card.cat-patch  { --m-bg: var(--st-patch-bg);  --m-ink: var(--st-patch-ink);  --m-accent: var(--st-patch-accent); }
 
-.med-photo-wrap {
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  height: 156px;
+.med-stage {
+  position: relative;
+  margin: 10px 10px 0;
+  height: 196px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 42%, var(--surface) 0%, var(--m-bg) 82%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 30px 14px 36px;
   overflow: hidden;
   cursor: pointer;
+}
+
+.stage-sticker {
+  position: absolute;
+  left: 2px;
+  bottom: -12px;
+  font-size: 68px;
+  line-height: 1;
+  opacity: 0.22;
+  pointer-events: none;
+  user-select: none;
 }
 
 .med-img {
@@ -348,90 +434,141 @@ body {
   height: auto;
   object-fit: contain;
   display: block;
+  position: relative;
+  z-index: 1;
 }
 
-.med-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.cat-pill {
+.age-chip, .pack-chip {
+  position: absolute;
+  top: 10px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 9px;
+  gap: 4px;
   border-radius: 999px;
+  background: var(--surface);
+  font-weight: 800;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   white-space: nowrap;
 }
-.cat-fever { color: var(--fever); background: var(--fever-bg); }
-.cat-digest { color: var(--digest); background: var(--digest-bg); }
-.cat-cold { color: var(--cold); background: var(--cold-bg); }
-.cat-patch { color: var(--patch); background: var(--patch-bg); }
-
-.pack-tag {
+.age-chip {
+  left: 10px;
+  padding: 4px 9px;
+  color: var(--m-ink);
   font-size: 12.5px;
-  font-weight: 700;
+}
+.pack-chip {
+  right: 10px;
+  padding: 4px 9px;
   color: var(--ink-muted);
-  white-space: nowrap;
+  font-size: 12px;
+}
+
+.price-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 78%;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cu-green);
+  color: var(--cu-green-ink);
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+.price-badge.range { font-size: 15.5px; padding: 7px 11px; }
+.price-badge.check {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1.5px solid var(--warn-line);
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+.med-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
 }
 
 .med-title {
   margin: 0;
-  font-size: 16.5px;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 1.28;
+  font-size: 18.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .med-ko {
-  margin: 2px 0 0;
+  margin: -4px 0 0;
   font-size: 13px;
   color: var(--ink-muted);
-  font-weight: 600;
-}
-
-.med-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 13.5px;
-}
-
-.med-line {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.med-label {
-  font-size: 11.5px;
   font-weight: 700;
+}
+
+.med-ing {
+  margin: 0;
+  font-size: 12.5px;
   color: var(--ink-muted);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.use-line {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  background: var(--m-bg);
+  color: var(--m-ink);
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.use-line .ico, .med-warn .ico {
+  flex: 0 0 auto;
+  font-size: 16px;
+  line-height: 1.35;
 }
 
 .med-warn {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
   background: var(--danger-bg);
   color: var(--danger-ink);
-  border-radius: 9px;
-  padding: 8px 10px;
-  font-size: 12.5px;
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.38;
+  line-height: 1.4;
 }
 
-.kid-badge {
-  display: inline-block;
-  margin-left: 6px;
-  font-size: 11px;
+.stock-chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid var(--warn-line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12.5px;
   font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--surface-alt);
-  color: var(--brand);
-  vertical-align: middle;
 }
 
 .show-btn {
@@ -441,41 +578,83 @@ body {
   background: var(--brand);
   color: var(--brand-ink);
   font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  min-height: 44px;
-  border-radius: 10px;
+  font-size: 15.5px;
+  font-weight: 800;
+  min-height: 52px;
+  border-radius: 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
+  box-shadow: 0 4px 12px rgba(105, 59, 151, 0.28);
   transition: transform 0.08s ease, background 0.15s ease;
 }
 .show-btn:active { transform: scale(0.98); background: var(--brand-dark); }
+.show-btn .btn-emoji { font-size: 18px; line-height: 1; }
 
 .empty-state {
   text-align: center;
   padding: 36px 16px;
   color: var(--ink-muted);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
+  grid-column: 1 / -1;
 }
 
-.help-box {
+/* ---------- rules & emergency ---------- */
+.rules-box {
   margin-top: 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px;
+  background: var(--rules-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 20px;
+  padding: 14px;
   box-shadow: var(--shadow);
 }
 
-.help-title {
+.rules-title, .help-title {
   margin: 0 0 10px;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--brand);
+  font-size: 16.5px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.25;
+}
+.rules-title { color: var(--warn-ink); }
+.help-title { color: var(--brand); }
+
+.rules-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .rules-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.rule-chip {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink);
+}
+.rule-emoji { font-size: 20px; line-height: 1.15; flex: 0 0 auto; }
+
+.help-box {
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: var(--shadow);
 }
 
 .help-actions {
@@ -483,49 +662,51 @@ body {
   grid-template-columns: 1fr;
   gap: 10px;
 }
-
 @media (min-width: 560px) {
   .help-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .call-link {
   text-decoration: none;
-  min-height: 52px;
-  border-radius: 12px;
+  min-height: 68px;
+  border-radius: 16px;
   padding: 10px 14px;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  font-weight: 700;
+  font-weight: 800;
   border: 1.5px solid var(--line);
   color: var(--ink);
   background: var(--surface-alt);
+  transition: transform 0.08s ease;
 }
-
+.call-link:active { transform: scale(0.98); }
 .call-link.emergency {
   background: var(--danger-bg);
   color: var(--danger-ink);
   border-color: transparent;
 }
-
+.call-emoji { font-size: 28px; line-height: 1; }
+.call-text { font-size: 14.5px; line-height: 1.28; }
 .call-num {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
 .footer-note {
-  margin-top: 14px;
-  font-size: 12px;
+  margin: 14px 4px 0;
+  font-size: 11.5px;
   color: var(--ink-muted);
   text-align: center;
-  line-height: 1.48;
+  line-height: 1.5;
 }
+.footer-note + .footer-note { margin-top: 8px; }
 
 .cu-foot-tag {
-  margin-top: 10px;
+  margin: 12px 0 0;
   text-align: center;
   font-size: 12px;
   font-weight: 800;
@@ -533,11 +714,11 @@ body {
   letter-spacing: 0.01em;
 }
 
-/* Modal */
+/* ---------- modal ---------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(34, 22, 51, 0.78);
+  background: rgba(26, 16, 40, 0.78);
   display: none;
   align-items: center;
   justify-content: center;
@@ -549,31 +730,59 @@ body {
 .modal-card {
   width: 100%;
   max-width: 440px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
   background: #FFFFFF;
   color: #221633;
-  border-radius: 20px;
-  padding: 20px 20px 20px;
+  border-radius: 24px;
+  padding: 14px 18px 18px;
   text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
-  border-top: 6px solid #A5CF4C;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.40);
+  border-top: 7px solid #A5CF4C;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .modal-eyebrow {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
   color: #693B97;
-  margin-bottom: 10px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.3;
+}
+
+.modal-x {
+  appearance: none;
+  border: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #F1EBF8;
+  color: #5A4B70;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  flex: 0 0 auto;
 }
 
 .modal-photo-wrap {
   background: #FFFFFF;
-  border: 1px solid #DCCFF0;
-  border-radius: 12px;
-  height: 152px;
+  border: 1px solid #E1D5F1;
+  border-radius: 16px;
+  height: 176px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 10px;
   margin: 0 auto 12px;
 }
 
@@ -586,56 +795,90 @@ body {
   display: block;
 }
 
+.modal-name-lang {
+  margin: 0 0 2px;
+  font-size: 14.5px;
+  color: #5A4B70;
+  font-weight: 700;
+}
+
 .modal-ko-name {
   margin: 0;
-  font-size: 27px;
-  font-weight: 800;
-  line-height: 1.22;
+  font-size: 29px;
+  font-weight: 900;
+  line-height: 1.2;
   color: #221633;
   word-break: keep-all;
 }
 
+.modal-tags {
+  margin: 10px 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
 .modal-pack {
-  margin: 8px 0 12px;
-  display: inline-block;
-  padding: 5px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: #EFE9F7;
-  color: #693B97;
-  font-size: 14.5px;
+  color: #4B2377;
+  font-size: 14px;
   font-weight: 800;
 }
 
-.modal-en-name {
-  margin: 0 0 12px;
-  font-size: 14.5px;
-  color: #5A4B70;
-  font-weight: 600;
+.modal-price {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #A5CF4C;
+  color: #1E3005;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.2;
 }
-
-.modal-clerk-note {
-  background: #F7F4FB;
-  border: 1px solid #DCCFF0;
-  border-radius: 12px;
-  padding: 12px;
+.modal-price.check {
+  background: #FFF7E0;
+  color: #5A3B00;
+  border: 1.5px solid #EBCB7E;
   font-size: 14px;
-  color: #221633;
-  font-weight: 700;
+}
+.modal-price.range { font-size: 16px; }
+
+.modal-clerk-bubble {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #F7F4FB;
+  border: 1.5px solid #DCCFF0;
+  border-radius: 16px;
+  padding: 12px 14px;
+  text-align: left;
   margin-bottom: 14px;
+}
+.modal-clerk-emoji { font-size: 24px; line-height: 1; flex: 0 0 auto; }
+.modal-clerk-note {
+  margin: 0;
+  font-size: 15px;
+  color: #221633;
+  font-weight: 800;
+  line-height: 1.4;
+  word-break: keep-all;
 }
 
 .modal-close {
   width: 100%;
-  min-height: 48px;
+  min-height: 50px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #693B97;
   color: #FFFFFF;
   font: inherit;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 800;
   cursor: pointer;
 }
+.modal-close:active { background: #4C286E; }
 </style>
 </head>
 <body>
@@ -649,22 +892,25 @@ body {
         <text x="60" y="54" text-anchor="middle" font-family="Pretendard, Arial Rounded MT Bold, Arial, sans-serif" font-size="40" font-weight="900" fill="#693B97" letter-spacing="-1.5">CU</text>
       </svg>
       <div class="brand-text">
-        <h1 class="brand-title" id="ui-title">CU OTC Medicine Guide</h1>
-        <p class="brand-sub" id="ui-subtitle">13 Official Safety Medicines · 24h Convenience Store</p>
+        <h1 class="brand-title" id="ui-title">CU 안전상비의약품 안내</h1>
+        <p class="brand-sub" id="ui-subtitle"></p>
       </div>
     </div>
 
+    <p class="greeting" id="ui-greeting"></p>
+
     <div class="lang-scroll">
       <div class="lang-row" role="tablist" aria-label="Language">
-        <button type="button" class="lang-btn" data-lang="en">English</button>
-        <button type="button" class="lang-btn" data-lang="ja">日本語</button>
-        <button type="button" class="lang-btn" data-lang="zh">中文</button>
-        <button type="button" class="lang-btn" data-lang="vi">Tiếng Việt</button>
-        <button type="button" class="lang-btn" data-lang="si">සිංහල</button>
-        <button type="button" class="lang-btn" data-lang="uz">Oʻzbekcha</button>
-        <button type="button" class="lang-btn" data-lang="id">Indonesia</button>
-        <button type="button" class="lang-btn" data-lang="th">ไทย</button>
-        <button type="button" class="lang-btn" data-lang="ru">Русский</button>
+        <button type="button" class="lang-btn" data-lang="ko"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
+        <button type="button" class="lang-btn" data-lang="en"><span class="flag" aria-hidden="true">🇺🇸</span>English</button>
+        <button type="button" class="lang-btn" data-lang="ja"><span class="flag" aria-hidden="true">🇯🇵</span>日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
+        <button type="button" class="lang-btn" data-lang="vi"><span class="flag" aria-hidden="true">🇻🇳</span>Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-lang="si"><span class="flag" aria-hidden="true">🇱🇰</span>සිංහල</button>
+        <button type="button" class="lang-btn" data-lang="uz"><span class="flag" aria-hidden="true">🇺🇿</span>O'zbekcha</button>
+        <button type="button" class="lang-btn" data-lang="id"><span class="flag" aria-hidden="true">🇮🇩</span>Bahasa Indonesia</button>
+        <button type="button" class="lang-btn" data-lang="th"><span class="flag" aria-hidden="true">🇹🇭</span>ภาษาไทย</button>
+        <button type="button" class="lang-btn" data-lang="ru"><span class="flag" aria-hidden="true">🇷🇺</span>Русский</button>
       </div>
     </div>
   </div>
@@ -672,48 +918,65 @@ body {
 <div class="cu-stripe" aria-hidden="true"></div>
 
 <main class="container">
-  <section class="rules-bar" id="ui-rules" aria-label="Important rules"></section>
+  <section class="steps" id="ui-steps" aria-label="How to use"></section>
 
-  <div class="tabs-wrap">
-    <div class="tabs" id="ui-tabs" role="tablist"></div>
-  </div>
+  <section class="filters" id="ui-filters" aria-label="Symptom"></section>
 
   <div class="search-row">
+    <span class="search-ico" aria-hidden="true">🔎</span>
     <input type="search" id="ui-search" class="search-input" autocomplete="off">
-    <button type="button" id="ui-search-clear" class="search-clear" aria-label="Clear">×</button>
+    <button type="button" id="ui-search-clear" class="search-clear" aria-label="Clear">✕</button>
   </div>
 
   <section class="grid" id="ui-grid" aria-live="polite"></section>
 
+  <section class="rules-box">
+    <h2 class="rules-title"><span aria-hidden="true">🛒</span><span id="ui-rules-title"></span></h2>
+    <div class="rules-list" id="ui-rules"></div>
+  </section>
+
   <section class="help-box">
-    <h2 class="help-title" id="ui-help-title">Emergency & Interpretation</h2>
+    <h2 class="help-title"><span aria-hidden="true">🆘</span><span id="ui-help-title"></span></h2>
     <div class="help-actions">
       <a class="call-link emergency" href="tel:119">
-        <span id="ui-call-119">Emergency / Ambulance</span>
+        <span class="call-emoji" aria-hidden="true">🚑</span>
+        <span class="call-text" id="ui-call-119"></span>
         <span class="call-num">119</span>
       </a>
       <a class="call-link" href="tel:1330">
-        <span id="ui-call-1330">Korea Travel Helpline (24h)</span>
+        <span class="call-emoji" aria-hidden="true">☎️</span>
+        <span class="call-text" id="ui-call-1330"></span>
         <span class="call-num">1330</span>
       </a>
     </div>
   </section>
 
+  <p class="footer-note" id="ui-price-note"></p>
+  <p class="footer-note" id="ui-photo-note"></p>
   <p class="footer-note" id="ui-footer"></p>
   <p class="cu-foot-tag">Nice to CU · 안전상비의약품 안내</p>
 </main>
 
 <div class="modal-backdrop" id="ui-modal" role="dialog" aria-modal="true" aria-labelledby="modal-ko-name">
   <div class="modal-card">
-    <div class="modal-eyebrow" id="modal-eyebrow">Show this screen to the staff</div>
+    <div class="modal-head">
+      <div class="modal-eyebrow"><span aria-hidden="true">🙋</span><span id="modal-eyebrow"></span></div>
+      <button type="button" class="modal-x" id="modal-x" aria-label="Close">✕</button>
+    </div>
     <div class="modal-photo-wrap">
       <img class="modal-img" id="modal-img" src="" alt="">
     </div>
+    <p class="modal-name-lang" id="modal-en-name"></p>
     <h2 class="modal-ko-name" id="modal-ko-name"></h2>
-    <div class="modal-pack" id="modal-pack"></div>
-    <p class="modal-en-name" id="modal-en-name"></p>
-    <div class="modal-clerk-note" id="modal-clerk-note"></div>
-    <button type="button" class="modal-close" id="modal-close">Close</button>
+    <div class="modal-tags">
+      <span class="modal-pack" id="modal-pack"></span>
+      <span class="modal-price" id="modal-price"></span>
+    </div>
+    <div class="modal-clerk-bubble">
+      <span class="modal-clerk-emoji" aria-hidden="true">🙋‍♀️</span>
+      <p class="modal-clerk-note" id="modal-clerk-note"></p>
+    </div>
+    <button type="button" class="modal-close" id="modal-close"></button>
   </div>
 </div>
 
@@ -727,7 +990,7 @@ const I18N = {
     searchPh: "Search symptom, name, or ingredient…",
     lblIngredient: "Ingredient", lblUse: "For", kidTag: "Kids", showBtn: "Show to Staff",
     modalEyebrow: "Show this screen to CU staff",
-    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClerk: "이 제품 1개 주세요.",
     modalClose: "Close", empty: "No matching medicines found.",
     helpTitle: "Emergency & Interpretation", call119: "Emergency / Ambulance", call1330: "Korea Travel Helpline (24h)",
     footer: "Source: Ministry of Health and Welfare, Korea (13 items, Mar 2026). Representative photos shown; stores sell designated pack sizes only. For reference only."
@@ -740,7 +1003,7 @@ const I18N = {
     searchPh: "症状・薬名・成分で検索…",
     lblIngredient: "主な成分", lblUse: "効能・用途", kidTag: "子ども用", showBtn: "店員に見せる",
     modalEyebrow: "この画面をCU店員に見せてください",
-    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClerk: "이 제품 1개 주세요.",
     modalClose: "閉じる", empty: "該当する薬が見つかりません。",
     helpTitle: "緊急連絡・通訳案内", call119: "救急・消防", call1330: "韓国観光案内電話 (24時間・日本語可)",
     footer: "出典：韓国保健福祉部 指定 安全常備医薬品 13品目（2026年3月確認）。写真は代表パッケージです。本ガイドは参考用です。"
@@ -753,7 +1016,7 @@ const I18N = {
     searchPh: "搜索症状、药名或成分…",
     lblIngredient: "主要成分", lblUse: "适用症状", kidTag: "儿童", showBtn: "给店员看",
     modalEyebrow: "请将此画面展示给CU店员",
-    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClerk: "이 제품 1개 주세요.",
     modalClose: "关闭", empty: "未找到匹配的药品。",
     helpTitle: "紧急求助与中文翻译", call119: "急救 / 火警", call1330: "韩国旅游咨询热线 (24小时·中文)",
     footer: "来源：韩国保健福祉部指定 13种安全常备药品（2026年3月更新）。图片为代表包装，仅供参考。"
@@ -766,7 +1029,7 @@ const I18N = {
     searchPh: "Tìm triệu chứng, tên thuốc…",
     lblIngredient: "Thành phần", lblUse: "Công dụng", kidTag: "Trẻ em", showBtn: "Cho nhân viên xem",
     modalEyebrow: "Đưa màn hình này cho nhân viên CU",
-    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClerk: "이 제품 1개 주세요.",
     modalClose: "Đóng", empty: "Không tìm thấy thuốc phù hợp.",
     helpTitle: "Cấp cứu & Hỗ trợ thông dịch", call119: "Cấp cứu / Cứu thương", call1330: "Tổng đài Du lịch Hàn Quốc (24h)",
     footer: "Nguồn: Bộ Y tế & Phúc lợi Hàn Quốc (13 mặt hàng, 03/2026). Ảnh bao bì minh họa, chỉ mang tính tham khảo."
@@ -779,7 +1042,7 @@ const I18N = {
     searchPh: "රෝග ලක්ෂණ හෝ ඖෂධ සොයන්න…",
     lblIngredient: "ප්‍රධාන ද්‍රව්‍ය", lblUse: "භාවිතය", kidTag: "ළමා", showBtn: "සේවකයාට පෙන්වන්න",
     modalEyebrow: "මෙම තිරය CU සේවකයාට පෙන්වන්න",
-    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClerk: "이 제품 1개 주세요.",
     modalClose: "වසන්න", empty: "ගැලපෙන ඖෂධ හමු නොවීය.",
     helpTitle: "හදිසි උපකාර සහ භාෂා සහාය", call119: "හදිසි / ගිලන් රථ", call1330: "කොරියා සංචාරක දුරකථන (24h)",
     footer: "මූලාශ්‍රය: කොරියානු සෞඛ්‍ය අමාත්‍යාංශය (ඖෂධ 13). ඡායාරූප නියෝජිත ඇසුරුම් පමණි. තොරතුරු දැනගැනීම සඳහා පමණි."
@@ -792,7 +1055,7 @@ const I18N = {
     searchPh: "Alomat yoki dori nomini qidiring…",
     lblIngredient: "Tarkibi", lblUse: "Maqsadi", kidTag: "Bolalar", showBtn: "Xodimga koʻrsatish",
     modalEyebrow: "Bu ekranni CU xodimiga koʻrsating",
-    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClerk: "이 제품 1개 주세요.",
     modalClose: "Yopish", empty: "Mos dori topilmadi.",
     helpTitle: "Favqulodda yordam va tarjima", call119: "Tez yordam", call1330: "Koreya Sayyohlik liniyasi (24h)",
     footer: "Manba: Koreya Sogʻliqni saqlash vazirligi (13 ta dori, 2026). Rasmlar namuna qadoqdir. Faqat maʼlumot uchun."
@@ -805,7 +1068,7 @@ const I18N = {
     searchPh: "Cari gejala, nama, atau bahan…",
     lblIngredient: "Kandungan", lblUse: "Untuk", kidTag: "Anak", showBtn: "Tunjukkan ke Staf",
     modalEyebrow: "Tunjukkan layar ini ke staf CU",
-    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClerk: "이 제품 1개 주세요.",
     modalClose: "Tutup", empty: "Obat tidak ditemukan.",
     helpTitle: "Darurat & Bantuan Bahasa", call119: "Darurat / Ambulans", call1330: "Hotline Wisata Korea (24 jam)",
     footer: "Sumber: Kementerian Kesehatan Korea (13 item resmi, Mar 2026). Foto adalah kemasan representatif. Hanya untuk referensi."
@@ -818,7 +1081,7 @@ const I18N = {
     searchPh: "ค้นหาอาการ ชื่อยา หรือตัวยา…",
     lblIngredient: "ตัวยาสำคัญ", lblUse: "สำหรับ", kidTag: "เด็ก", showBtn: "ให้พนักงานดู",
     modalEyebrow: "แสดงหน้าจอนี้ให้พนักงาน CU ดู",
-    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClerk: "이 제품 1개 주세요.",
     modalClose: "ปิด", empty: "ไม่พบยาที่ค้นหา",
     helpTitle: "เหตุฉุกเฉินและล่ามภาษา", call119: "ฉุกเฉิน / รถพยาบาล", call1330: "สายด่วนท่องเที่ยวเกาหลี (24 ชม.)",
     footer: "ที่มา: กระทรวงสาธารณสุขเกาหลี (13 รายการ, มี.ค. 2026) ภาพเป็นบรรจุภัณฑ์ตัวอย่าง ใช้เพื่ออ้างอิงเท่านั้น"
@@ -831,7 +1094,7 @@ const I18N = {
     searchPh: "Поиск симптома или лекарства…",
     lblIngredient: "Состав", lblUse: "Применение", kidTag: "Детям", showBtn: "Показать кассиру",
     modalEyebrow: "Покажите этот экран сотруднику CU",
-    modalClerk: "직원님, 위 안전상비의약품 1개 구매를 도와주세요.",
+    modalClerk: "이 제품 1개 주세요.",
     modalClose: "Закрыть", empty: "Лекарства не найдены.",
     helpTitle: "Экстренная помощь и перевод", call119: "Скорая / Спасатели", call1330: "Горячая линия Кореи (24/7, RU)",
     footer: "Источник: Минздрав Кореи (13 позиций, март 2026). Фото носит ознакомительный характер. Не заменяет консультацию врача."
@@ -1283,20 +1546,224 @@ const MEDS = [
   }
 ];
 
+
+/* ===== Korean (10th language, default) ===== */
+I18N.ko = {
+  title: "CU 안전상비의약품 안내",
+  subtitle: "보건복지부 지정 13품목 · 24시간 편의점",
+  rules: ["1회 1품목 1포장만 구매할 수 있어요", "12세 미만 어린이에게는 판매하지 않아요", "재고는 점포마다 다를 수 있어요"],
+  cats: { all: "전체", fever: "열·진통", digest: "소화", cold: "감기", patch: "파스" },
+  searchPh: "증상, 약 이름, 성분으로 검색…",
+  lblIngredient: "주요 성분", lblUse: "효능·효과", kidTag: "어린이", showBtn: "직원에게 보여주기",
+  modalEyebrow: "이 화면을 CU 직원에게 보여주세요",
+  modalClerk: "이 제품 1개 주세요.",
+  modalClose: "닫기", empty: "찾는 약이 없어요.",
+  helpTitle: "응급 · 통역 도움", call119: "응급 / 구급차", call1330: "관광통역안내 (24시간)",
+  footer: "출처: 보건복지부 안전상비의약품 지정 13품목(2026년 3월 기준). 대표 사진이며, 점포에는 지정된 포장 규격만 판매합니다. 참고용 안내입니다."
+};
+
+const KO_MEDS = {
+  "tylenol-500": {
+    pack: "8정", name: "타이레놀정 500mg", ingredient: "아세트아미노펜 500mg",
+    use: "발열, 두통, 치통, 근육통·생리통",
+    warn: "음주 금지. 다른 아세트아미노펜 약과 함께 먹지 마세요."
+  },
+  "tylenol-160": {
+    pack: "8정", name: "타이레놀정 160mg", ingredient: "아세트아미노펜 160mg",
+    use: "저용량 해열·진통 (점포에 따라 취급 중단)",
+    warn: "생산 중단 — 재고가 없을 수 있어요. 500mg 또는 시럽 대안을 직원에게 문의하세요."
+  },
+  "tylenol-80": {
+    pack: "10정", name: "어린이용 타이레놀정 80mg", ingredient: "아세트아미노펜 80mg",
+    use: "어린이 발열·가벼운 통증 (씹어 먹는 정)",
+    warn: "보호자가 구매해야 해요. 생산 중단 — 보통 현탁액(시럽)을 구할 수 있어요."
+  },
+  "tylenol-susp": {
+    pack: "100ml", name: "어린이타이레놀현탁액", ingredient: "아세트아미노펜 (액상)",
+    use: "어린이용 발열·진통 시럽 (체중에 따라 복용)",
+    warn: "먹기 전 잘 흔드세요. 보호자가 구매해야 해요."
+  },
+  "brufen-syrup": {
+    pack: "80ml", name: "어린이부루펜시럽", ingredient: "이부프로펜 (액상)",
+    use: "어린이 발열·통증·염증 완화",
+    warn: "속이 약하면 식후에 먹이세요. 보호자가 구매해야 해요."
+  },
+  "bearse": {
+    pack: "3정", name: "베아제정", ingredient: "소화효소·시메티콘",
+    use: "소화불량, 과식, 더부룩함, 가스",
+    warn: "물과 함께 통째로 삼키세요(씹지 마세요). 8세 미만은 먹이지 마세요."
+  },
+  "dr-bearse": {
+    pack: "3정", name: "닥터베아제정", ingredient: "강화 소화효소·우르소데옥시콜산",
+    use: "기름진 식사 후 소화불량, 더부룩함",
+    warn: "물과 함께 통째로 삼키세요. 7세 이하 어린이는 먹이지 마세요."
+  },
+  "festal-gold": {
+    pack: "6정", name: "훼스탈골드정", ingredient: "소화효소·가스 제거 성분 강화",
+    use: "더부룩함, 가스, 소화불량, 과식",
+    warn: "식후에 씹지 않고 삼키세요. 7세 미만 어린이는 먹이지 마세요."
+  },
+  "festal-plus": {
+    pack: "6정", name: "훼스탈플러스정", ingredient: "소화효소·시메티콘·담즙산",
+    use: "과식, 소화 더딤, 위 더부룩함",
+    warn: "식후에 씹지 않고 삼키세요. 7세 미만 어린이는 먹이지 마세요."
+  },
+  "pancol-a": {
+    pack: "30ml × 3병", name: "판콜에이내복액", ingredient: "아세트아미노펜 등 복합 감기 성분",
+    use: "감기 초기: 콧물, 인후통, 발열, 몸살",
+    warn: "졸릴 수 있어요. 술과 타이레놀 등 다른 아세트아미노펜 약을 피하세요."
+  },
+  "panpyrin-t": {
+    pack: "3정", name: "판피린티정", ingredient: "아세트아미노펜·클로르페니라민·카페인",
+    use: "감기 증상: 발열, 오한, 두통, 콧물",
+    warn: "졸릴 수 있어요. 술과 다른 아세트아미노펜 약을 피하세요."
+  },
+  "jeil-cool-pap": {
+    pack: "4매", name: "제일쿨파프", ingredient: "쿨링 하이드로겔 진통 파스",
+    use: "멍, 삠, 붓기, 급성 근육통",
+    warn: "외용 전용. 상처, 눈 주위, 발진 부위에는 붙이지 마세요."
+  },
+  "sinsin-arex": {
+    pack: "4매", name: "신신파스아렉스", ingredient: "살리실산메틸·멘톨",
+    use: "어깨 결림, 허리 통증, 근육·관절통",
+    warn: "자극이 강해요 — 피부가 따갑거나 가려우면 바로 떼세요. 상처 부위는 피하세요."
+  }
+};
+
+MEDS.forEach(function (m) {
+  const k = KO_MEDS[m.id];
+  if (!k) return;
+  m.pack.ko = k.pack;
+  m.name.ko = k.name;
+  m.ingredient.ko = k.ingredient;
+  m.use.ko = k.use;
+  m.warn.ko = k.warn;
+});
+
+/* ===== New UI labels (10 languages) ===== */
+const EXTRA = {
+  ko: {
+    greeting: "어서 오세요! 👋 증상을 고르고, 약 화면을 직원에게 보여주세요.",
+    steps: ["증상 고르기", "약 고르기", "직원에게 보여주기"],
+    adult: "성인", checkStore: "매장 확인", stockWarn: "품절 가능",
+    rulesTitle: "구매 전 꼭 확인하세요",
+    photoNote: "사진 안내: 훼스탈플러스정·제일쿨파프는 같은 디자인의 약국 규격 대표 사진이에요(점포 판매 규격과 다를 수 있음). 타이레놀정 160mg·어린이용 타이레놀정 80mg은 생산 중단되어 품절될 수 있어요.",
+    priceNote: "가격은 2026년 CU 편의점 참고가(원)로, 점포·시기에 따라 달라질 수 있어요. 생산 중단된 약은 매장에서 확인해 주세요."
+  },
+  en: {
+    greeting: "Hello! 👋 Tap your symptom below and show the medicine screen to our staff.",
+    steps: ["Pick symptom", "Pick medicine", "Show to staff"],
+    adult: "Adult", checkStore: "Check in store", stockWarn: "May be out of stock",
+    rulesTitle: "Before you buy",
+    photoNote: "Photos: Festal Plus and Jeil Cool Pap show a pharmacy-size pack of the same design (store pack sizes may differ). Tylenol 160mg and Children's Tylenol 80mg are discontinued and may be out of stock.",
+    priceNote: "Prices are approximate CU convenience-store reference prices (as of 2026) and may differ by store or time. Discontinued items: check in store."
+  },
+  ja: {
+    greeting: "こんにちは！👋 下の症状をタップして、薬を店員に見せてください。",
+    steps: ["症状を選ぶ", "薬を選ぶ", "店員に見せる"],
+    adult: "大人", checkStore: "店頭で確認", stockWarn: "品切れ注意",
+    rulesTitle: "購入時の注意",
+    photoNote: "写真について：フェスタルプラス錠・ジェイルクールパップは同デザインの薬局規格の代表写真です（店舗の規格と異なる場合があります）。タイレノール160mg・子ども用タイレノール80mgは生産終了のため品切れの場合があります。",
+    priceNote: "価格はCUコンビニの参考価格（2026年時点）で、店舗や時期により異なる場合があります。販売終了品は店頭でご確認ください。"
+  },
+  zh: {
+    greeting: "您好！👋 点击下方症状，选好药后把画面给店员看。",
+    steps: ["选择症状", "选择药品", "给店员看"],
+    adult: "成人", checkStore: "店内确认", stockWarn: "可能缺货",
+    rulesTitle: "购买须知",
+    photoNote: "图片说明：乐消加强 (Festal Plus) 和第一冷感镇痛贴 (Jeil Cool Pap) 为同款设计的药房规格代表照片（店内规格可能不同）。泰诺 160mg 和儿童泰诺 80mg 已停产，可能缺货。",
+    priceNote: "价格为 2026 年 CU 便利店参考价，可能因门店或时期而异。已停产商品请在店内确认。"
+  },
+  vi: {
+    greeting: "Xin chào! 👋 Chạm vào triệu chứng bên dưới rồi cho nhân viên xem màn hình thuốc.",
+    steps: ["Chọn triệu chứng", "Chọn thuốc", "Cho nhân viên xem"],
+    adult: "Người lớn", checkStore: "Xem tại cửa hàng", stockWarn: "Có thể hết hàng",
+    rulesTitle: "Lưu ý khi mua",
+    photoNote: "Ảnh: Festal Plus và Jeil Cool Pap là bao bì quy cách nhà thuốc cùng thiết kế (quy cách tại cửa hàng có thể khác). Tylenol 160mg và Tylenol trẻ em 80mg đã ngừng sản xuất, có thể hết hàng.",
+    priceNote: "Giá là giá tham khảo tại cửa hàng tiện lợi CU (năm 2026), có thể khác tùy cửa hàng hoặc thời điểm. Sản phẩm ngừng sản xuất: xem tại cửa hàng."
+  },
+  si: {
+    greeting: "ආයුබෝවන්! 👋 පහත ඔබේ රෝග ලක්ෂණය තෝරා, ඖෂධ තිරය සේවකයාට පෙන්වන්න.",
+    steps: ["රෝග ලක්ෂණය තෝරන්න", "ඖෂධය තෝරන්න", "සේවකයාට පෙන්වන්න"],
+    adult: "වැඩිහිටියන්", checkStore: "වෙළඳසැලේ බලන්න", stockWarn: "තොග නැති විය හැක",
+    rulesTitle: "මිලදී ගැනීමට පෙර",
+    photoNote: "ඡායාරූප: Festal Plus සහ Jeil Cool Pap යනු එම නිර්මාණයේම ෆාමසි ප්‍රමාණයේ නියෝජිත ඇසුරුම් වේ (වෙළඳසැලේ ප්‍රමාණය වෙනස් විය හැක). Tylenol 160mg සහ ළමා Tylenol 80mg නිෂ්පාදනය නතර කර ඇති බැවින් තොග නැති විය හැක.",
+    priceNote: "මිල ගණන් 2026 CU වෙළඳසැල් සඳහා ආසන්න වශයෙන් පමණි; වෙළඳසැල හෝ කාලය අනුව වෙනස් විය හැක. නිෂ්පාදනය නතර කළ ඖෂධ වෙළඳසැලේ බලන්න."
+  },
+  uz: {
+    greeting: "Salom! 👋 Pastdagi alomatni tanlab, dori ekranini xodimga koʻrsating.",
+    steps: ["Alomatni tanlang", "Dorini tanlang", "Xodimga koʻrsating"],
+    adult: "Kattalar", checkStore: "Doʻkonda tekshiring", stockWarn: "Tugagan boʻlishi mumkin",
+    rulesTitle: "Sotib olishdan oldin",
+    photoNote: "Rasmlar: Festal Plus va Jeil Cool Pap — bir xil dizayndagi dorixona oʻlchamidagi namuna qadoq (doʻkondagi oʻlcham boshqacha boʻlishi mumkin). Tylenol 160mg va bolalar Tylenol 80mg ishlab chiqarish toʻxtatilgan, doʻkonda boʻlmasligi mumkin.",
+    priceNote: "Narxlar 2026-yildagi CU doʻkonlari uchun taxminiy maʼlumot boʻlib, doʻkon va vaqtga qarab farq qilishi mumkin. Ishlab chiqarish toʻxtatilgan dorilarni doʻkonda tekshiring."
+  },
+  id: {
+    greeting: "Halo! 👋 Ketuk gejala di bawah, lalu tunjukkan layar obat ke staf kami.",
+    steps: ["Pilih gejala", "Pilih obat", "Tunjukkan ke staf"],
+    adult: "Dewasa", checkStore: "Cek di toko", stockWarn: "Mungkin kosong",
+    rulesTitle: "Sebelum membeli",
+    photoNote: "Foto: Festal Plus dan Jeil Cool Pap adalah kemasan ukuran apotek dengan desain sama (ukuran di toko bisa berbeda). Tylenol 160mg dan Tylenol Anak 80mg sudah dihentikan produksinya dan mungkin kosong.",
+    priceNote: "Harga adalah perkiraan referensi toko CU (2026) dan dapat berbeda menurut toko atau waktu. Produk yang dihentikan: cek di toko."
+  },
+  th: {
+    greeting: "สวัสดี! 👋 แตะอาการด้านล่าง แล้วให้พนักงานดูหน้าจอยานี้",
+    steps: ["เลือกอาการ", "เลือกยา", "ให้พนักงานดู"],
+    adult: "ผู้ใหญ่", checkStore: "ดูที่หน้าร้าน", stockWarn: "อาจไม่มีสินค้า",
+    rulesTitle: "ข้อควรทราบก่อนซื้อ",
+    photoNote: "ภาพ: Festal Plus และ Jeil Cool Pap เป็นภาพตัวอย่างขนาดร้านขายยาที่ดีไซน์เดียวกัน (ขนาดในร้านอาจต่างกัน) Tylenol 160 มก. และ Tylenol เด็ก 80 มก. เลิกผลิตแล้ว อาจไม่มีสินค้าในร้าน",
+    priceNote: "ราคาเป็นราคาอ้างอิงโดยประมาณของร้าน CU (ปี 2026) อาจแตกต่างตามสาขาหรือช่วงเวลา สินค้าที่เลิกผลิต: ดูที่หน้าร้าน"
+  },
+  ru: {
+    greeting: "Здравствуйте! 👋 Нажмите на симптом ниже и покажите экран с лекарством сотруднику.",
+    steps: ["Выберите симптом", "Выберите лекарство", "Покажите сотруднику"],
+    adult: "Взрослым", checkStore: "Уточните в магазине", stockWarn: "Может отсутствовать",
+    rulesTitle: "Перед покупкой",
+    photoNote: "Фото: Festal Plus и Jeil Cool Pap — аптечная упаковка того же дизайна (в магазине размер может отличаться). Tylenol 160 мг и детский Tylenol 80 мг сняты с производства и могут отсутствовать.",
+    priceNote: "Цены — ориентировочные справочные цены CU (2026) и могут отличаться в зависимости от магазина и времени. Снятые с производства товары уточняйте в магазине."
+  }
+};
+
+/* ===== Price badges (KRW, approximate CU convenience-store reference, 2026) ===== */
+const PRICES = {
+  "tylenol-500": "≈ ₩3,600",
+  "tylenol-160": null,
+  "tylenol-80": null,
+  "tylenol-susp": "≈ ₩7,400",
+  "brufen-syrup": "≈ ₩8,000",
+  "bearse": "≈ ₩2,200",
+  "dr-bearse": "≈ ₩2,400",
+  "festal-gold": "≈ ₩2,700",
+  "festal-plus": "≈ ₩2,500",
+  "pancol-a": "≈ ₩3,000",
+  "panpyrin-t": "≈ ₩2,000",
+  "jeil-cool-pap": "₩3,000–3,900",
+  "sinsin-arex": "₩3,300–4,200"
+};
+const STOCK_WARN = new Set(["tylenol-160", "tylenol-80"]);
+
+const FILTERS = [
+  { key: "all", emoji: "✨" },
+  { key: "fever", emoji: "🤒" },
+  { key: "digest", emoji: "🤢" },
+  { key: "cold", emoji: "🤧" },
+  { key: "patch", emoji: "🤕" },
+  { key: "kids", emoji: "👶" }
+];
+const CAT_EMOJI = { fever: "🌡️", digest: "🍽️", cold: "🤧", patch: "🩹" };
+const RULE_EMOJI = ["1️⃣", "🚫", "🏪"];
+const STEP_EMOJI = ["1️⃣", "2️⃣", "3️⃣"];
+
 function detectLang() {
   try {
     const saved = sessionStorage.getItem("otc_lang");
     if (saved && I18N[saved]) return saved;
   } catch (e) {}
-  const nav = (navigator.language || "en").toLowerCase();
-  for (const code of ["ja","zh","vi","si","uz","id","th","ru"]) {
-    if (nav.startsWith(code)) return code;
-  }
-  return "en";
+  return "ko";
 }
 
 let lang = detectLang();
-let activeCat = "all";
+let activeFilter = "all";
 let query = "";
 
 function setLang(next) {
@@ -1313,49 +1780,107 @@ function el(tag, cls, text) {
   return node;
 }
 
-function renderRules(t) {
-  const wrap = document.getElementById("ui-rules");
+function filterLabel(t, key) {
+  if (key === "all") return t.cats.all;
+  if (key === "kids") return t.kidTag;
+  return t.cats[key];
+}
+
+function filterCount(key) {
+  if (key === "all") return MEDS.length;
+  if (key === "kids") return MEDS.filter((m) => m.kid).length;
+  return MEDS.filter((m) => m.cat === key).length;
+}
+
+function matchesFilter(m) {
+  if (activeFilter === "all") return true;
+  if (activeFilter === "kids") return m.kid === true;
+  return m.cat === activeFilter;
+}
+
+function priceFor(m) {
+  const p = PRICES[m.id];
+  if (!p) return { text: EXTRA[lang].checkStore, cls: " check" };
+  if (p.indexOf("–") !== -1 || p.indexOf("~") !== -1) return { text: p, cls: " range" };
+  return { text: p, cls: "" };
+}
+
+function renderSteps(t) {
+  const wrap = document.getElementById("ui-steps");
   wrap.replaceChildren();
-  t.rules.forEach((msg) => {
-    const row = el("div", "rule-item");
-    row.innerHTML = '<svg class="rule-dot" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M10 6v4.8M10 13.7v.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-    row.appendChild(el("span", "", msg));
-    wrap.appendChild(row);
+  const ex = EXTRA[lang];
+  wrap.setAttribute("aria-label", ex.steps.join(" → "));
+  ex.steps.forEach((label, i) => {
+    if (i > 0) {
+      const arrow = el("span", "step-arrow", "›");
+      arrow.setAttribute("aria-hidden", "true");
+      wrap.appendChild(arrow);
+    }
+    const cell = el("div", "step");
+    const ic = el("span", "step-ic", STEP_EMOJI[i]);
+    ic.setAttribute("aria-hidden", "true");
+    cell.appendChild(ic);
+    cell.appendChild(el("span", "step-tx", label));
+    wrap.appendChild(cell);
   });
 }
 
-function renderTabs(t) {
-  const wrap = document.getElementById("ui-tabs");
+function renderFilters(t) {
+  const wrap = document.getElementById("ui-filters");
   wrap.replaceChildren();
-  ["all", "fever", "digest", "cold", "patch"].forEach((cat) => {
-    const count = cat === "all" ? MEDS.length : MEDS.filter((m) => m.cat === cat).length;
-    const btn = el("button", "tab-btn" + (activeCat === cat ? " active" : ""));
+  wrap.setAttribute("aria-label", EXTRA[lang].steps[0]);
+  FILTERS.forEach(({ key, emoji }) => {
+    const btn = document.createElement("button");
     btn.type = "button";
-    btn.setAttribute("role", "tab");
-    btn.setAttribute("aria-selected", activeCat === cat ? "true" : "false");
-    btn.appendChild(el("span", "", t.cats[cat]));
-    btn.appendChild(el("span", "tab-count", String(count)));
+    btn.className = "filter-card filter-" + key + (activeFilter === key ? " active" : "");
+    btn.setAttribute("aria-pressed", activeFilter === key ? "true" : "false");
+    const em = el("span", "filter-emoji", emoji);
+    em.setAttribute("aria-hidden", "true");
+    btn.appendChild(em);
+    btn.appendChild(el("span", "filter-label", filterLabel(t, key)));
+    btn.appendChild(el("span", "filter-count", String(filterCount(key))));
     btn.addEventListener("click", () => {
-      activeCat = cat;
-      renderTabs(I18N[lang]);
+      activeFilter = key;
+      renderFilters(I18N[lang]);
       renderGrid(I18N[lang]);
     });
     wrap.appendChild(btn);
   });
 }
 
+function renderRules(t) {
+  const wrap = document.getElementById("ui-rules");
+  wrap.replaceChildren();
+  t.rules.forEach((msg, i) => {
+    const chip = el("div", "rule-chip");
+    const em = el("span", "rule-emoji", RULE_EMOJI[i] || "✅");
+    em.setAttribute("aria-hidden", "true");
+    chip.appendChild(em);
+    chip.appendChild(el("span", "", msg));
+    wrap.appendChild(chip);
+  });
+}
+
 function openModal(med) {
   const t = I18N[lang];
+  const ex = EXTRA[lang];
   const img = document.getElementById("modal-img");
   img.src = "img/" + med.id + ".jpg";
   img.alt = med.ko;
   document.getElementById("modal-eyebrow").textContent = t.modalEyebrow;
   document.getElementById("modal-ko-name").textContent = med.ko;
-  document.getElementById("modal-pack").textContent = med.packKo + " · " + med.pack[lang];
-  document.getElementById("modal-en-name").textContent = med.name[lang];
+  document.getElementById("modal-pack").textContent = lang === "ko" ? med.packKo : med.packKo + " · " + med.pack[lang];
+  document.getElementById("modal-en-name").textContent = (lang === "ko" ? "" : med.name[lang] + " · ") + (med.kid ? "👶 " + t.kidTag : "🧑 " + ex.adult);
+  const price = priceFor(med);
+  const priceEl = document.getElementById("modal-price");
+  priceEl.textContent = price.text;
+  priceEl.className = "modal-price" + price.cls;
   document.getElementById("modal-clerk-note").textContent = t.modalClerk;
-  document.getElementById("modal-close").textContent = t.modalClose;
+  const closeBtn = document.getElementById("modal-close");
+  closeBtn.textContent = t.modalClose;
+  document.getElementById("modal-x").setAttribute("aria-label", t.modalClose);
   document.getElementById("ui-modal").classList.add("open");
+  closeBtn.focus();
 }
 
 function closeModal() {
@@ -1365,9 +1890,10 @@ function closeModal() {
 function renderGrid(t) {
   const grid = document.getElementById("ui-grid");
   grid.replaceChildren();
+  const ex = EXTRA[lang];
   const q = query.trim().toLowerCase();
   const list = MEDS.filter((m) => {
-    if (activeCat !== "all" && m.cat !== activeCat) return false;
+    if (!matchesFilter(m)) return false;
     if (!q) return true;
     const hay = [
       m.ko, m.name.en, m.name[lang],
@@ -1378,76 +1904,100 @@ function renderGrid(t) {
   });
 
   if (!list.length) {
-    const empty = el("div", "empty-state", t.empty);
-    empty.style.gridColumn = "1 / -1";
-    grid.appendChild(empty);
+    grid.appendChild(el("div", "empty-state", t.empty));
     return;
   }
 
   list.forEach((m) => {
-    const card = el("article", "med-card");
+    const card = el("article", "med-card cat-" + m.cat);
 
-    const head = el("div", "med-head");
-    head.appendChild(el("span", "cat-pill cat-" + m.cat, t.cats[m.cat]));
-    head.appendChild(el("span", "pack-tag", m.pack[lang]));
-    card.appendChild(head);
+    const stage = el("div", "med-stage");
+    stage.addEventListener("click", () => openModal(m));
 
-    const photoWrap = el("div", "med-photo-wrap");
+    const sticker = el("span", "stage-sticker", CAT_EMOJI[m.cat]);
+    sticker.setAttribute("aria-hidden", "true");
+    stage.appendChild(sticker);
+
+    const age = el("span", "age-chip", (m.kid ? "👶 " : "🧑 ") + (m.kid ? t.kidTag : ex.adult));
+    stage.appendChild(age);
+
+    stage.appendChild(el("span", "pack-chip", "📦 " + m.pack[lang]));
+
     const img = document.createElement("img");
     img.className = "med-img";
     img.src = "img/" + m.id + ".jpg";
     img.alt = m.ko;
     img.loading = "lazy";
-    photoWrap.appendChild(img);
-    photoWrap.addEventListener("click", () => openModal(m));
-    card.appendChild(photoWrap);
+    stage.appendChild(img);
 
-    const titleWrap = el("div");
-    const h = el("h2", "med-title", m.name[lang]);
-    if (m.kid) h.appendChild(el("span", "kid-badge", t.kidTag));
-    titleWrap.appendChild(h);
-    titleWrap.appendChild(el("p", "med-ko", m.ko + " · " + m.packKo));
-    card.appendChild(titleWrap);
+    const price = priceFor(m);
+    const badge = el("span", "price-badge" + price.cls, price.text);
+    stage.appendChild(badge);
 
-    const meta = el("div", "med-meta");
-    const ing = el("div", "med-line");
-    ing.appendChild(el("span", "med-label", t.lblIngredient));
-    ing.appendChild(el("span", "", m.ingredient[lang]));
-    meta.appendChild(ing);
+    card.appendChild(stage);
 
-    const use = el("div", "med-line");
-    use.appendChild(el("span", "med-label", t.lblUse));
+    const body = el("div", "med-body");
+    body.appendChild(el("h2", "med-title", m.name[lang]));
+    if (lang !== "ko") body.appendChild(el("p", "med-ko", m.ko + " · " + m.packKo));
+    body.appendChild(el("p", "med-ing", "💊 " + m.ingredient[lang]));
+
+    if (STOCK_WARN.has(m.id)) {
+      const chip = el("span", "stock-chip", "⚠️ " + ex.stockWarn);
+      body.appendChild(chip);
+    }
+
+    const use = el("div", "use-line");
+    const useIco = el("span", "ico", CAT_EMOJI[m.cat]);
+    useIco.setAttribute("aria-hidden", "true");
+    use.appendChild(useIco);
     use.appendChild(el("span", "", m.use[lang]));
-    meta.appendChild(use);
-    card.appendChild(meta);
+    body.appendChild(use);
 
-    card.appendChild(el("div", "med-warn", m.warn[lang]));
+    const warn = el("div", "med-warn");
+    const warnIco = el("span", "ico", "⚠️");
+    warnIco.setAttribute("aria-hidden", "true");
+    warn.appendChild(warnIco);
+    warn.appendChild(el("span", "", m.warn[lang]));
+    body.appendChild(warn);
 
-    const btn = el("button", "show-btn", t.showBtn);
+    const btn = el("button", "show-btn");
     btn.type = "button";
+    const btnEmoji = el("span", "btn-emoji", "🙋");
+    btnEmoji.setAttribute("aria-hidden", "true");
+    btn.appendChild(btnEmoji);
+    btn.appendChild(el("span", "", t.showBtn));
     btn.addEventListener("click", () => openModal(m));
-    card.appendChild(btn);
+    body.appendChild(btn);
 
+    card.appendChild(body);
     grid.appendChild(card);
   });
 }
 
 function renderAll() {
   const t = I18N[lang];
+  const ex = EXTRA[lang];
   document.getElementById("ui-title").textContent = t.title;
   document.getElementById("ui-subtitle").textContent = t.subtitle;
+  document.getElementById("ui-greeting").textContent = ex.greeting;
   document.getElementById("ui-search").placeholder = t.searchPh;
+  document.getElementById("ui-rules-title").textContent = ex.rulesTitle;
   document.getElementById("ui-help-title").textContent = t.helpTitle;
   document.getElementById("ui-call-119").textContent = t.call119;
   document.getElementById("ui-call-1330").textContent = t.call1330;
+  document.getElementById("ui-price-note").textContent = ex.priceNote;
+  document.getElementById("ui-photo-note").textContent = ex.photoNote;
   document.getElementById("ui-footer").textContent = t.footer;
 
   document.querySelectorAll(".lang-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.lang === lang);
+    const on = b.dataset.lang === lang;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
   });
 
+  renderSteps(t);
+  renderFilters(t);
   renderRules(t);
-  renderTabs(t);
   renderGrid(t);
 }
 
@@ -1471,8 +2021,12 @@ clearBtn.addEventListener("click", () => {
 });
 
 document.getElementById("modal-close").addEventListener("click", closeModal);
+document.getElementById("modal-x").addEventListener("click", closeModal);
 document.getElementById("ui-modal").addEventListener("click", (e) => {
   if (e.target.id === "ui-modal") closeModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeModal();
 });
 
 renderAll();
