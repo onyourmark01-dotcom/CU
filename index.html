@@ -152,35 +152,30 @@ button { font-family: inherit; }
 
 .lang-scroll {
   margin-top: 12px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
 }
-.lang-scroll::-webkit-scrollbar { display: none; }
 
 .lang-row {
-  display: flex;
-  gap: 8px;
-  width: max-content;
-  padding-bottom: 2px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .lang-btn {
   appearance: none;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
   background: rgba(255, 255, 255, 0.13);
   color: #FFFFFF;
   font: inherit;
-  font-size: 13.5px;
-  font-weight: 800;
-  min-height: 44px;
-  border-radius: 999px;
+  min-height: 58px;
+  border-radius: 14px;
   cursor: pointer;
-  padding: 0 14px;
-  white-space: nowrap;
-  display: inline-flex;
+  padding: 6px 3px 5px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
   transition: transform 0.08s ease, background 0.15s ease;
 }
 .lang-btn:active { transform: scale(0.96); }
@@ -189,7 +184,30 @@ button { font-family: inherit; }
   color: var(--cu-green-ink);
   border-color: var(--cu-green);
 }
-.lang-btn .flag { font-size: 17px; line-height: 1; }
+.lang-btn .flag {
+  width: 28px;
+  height: 28px;
+  display: block;
+  flex: 0 0 auto;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+.lang-btn .lang-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  max-width: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 620px) {
+  .lang-row { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+  .lang-btn { min-height: 64px; border-radius: 16px; }
+  .lang-btn .flag { width: 30px; height: 30px; }
+  .lang-btn .lang-name { font-size: 11.5px; }
+}
 
 .container {
   max-width: 980px;
@@ -411,10 +429,11 @@ button { font-family: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 30px 14px 36px;
+  padding: 30px 14px 44px;
   overflow: hidden;
   cursor: pointer;
 }
+.med-stage.has-multi { padding-bottom: 64px; }
 
 .stage-sticker {
   position: absolute;
@@ -470,11 +489,12 @@ button { font-family: inherit; }
   bottom: 10px;
   z-index: 2;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 78%;
-  padding: 6px 12px;
-  border-radius: 999px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  max-width: calc(100% - 20px);
+  padding: 6px 10px;
+  border-radius: 16px;
   background: var(--cu-green);
   color: var(--cu-green-ink);
   font-size: 19px;
@@ -484,7 +504,34 @@ button { font-family: inherit; }
   text-align: center;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
 }
-.price-badge.range { font-size: 15.5px; padding: 7px 11px; }
+.price-line {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  max-width: 100%;
+}
+.price-line .price-main { white-space: nowrap; }
+.size-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.3;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.price-badge .size-tag {
+  background: rgba(30, 48, 5, 0.16);
+  color: var(--cu-green-ink);
+}
+.price-badge.multi { padding: 6px 8px; }
+.price-badge.multi .price-line { gap: 3px 4px; }
+.price-badge.multi .size-tag { font-size: 10px; padding: 1px 5px; }
+.price-badge.multi .price-main { font-size: 16px; }
 .price-badge.check {
   background: var(--warn-bg);
   color: var(--warn-ink);
@@ -492,6 +539,24 @@ button { font-family: inherit; }
   font-size: 13px;
   padding: 6px 10px;
 }
+
+/* ---------- KRW money illustrations (inline SVG) ---------- */
+.money-row {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.money {
+  display: block;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+.money-bill { width: 34px; height: 18px; }
+.money-bill + .money-bill { margin-left: -6px; }
+.money-coin.coin-500 { width: 20px; height: 20px; }
+.money-coin.coin-100 { width: 17px; height: 17px; }
+.money-coin + .money-coin,
+.money-bill + .money-coin { margin-left: 2px; }
 
 .med-body {
   padding: 12px 14px 14px;
@@ -844,6 +909,33 @@ button { font-family: inherit; }
   font-size: 14px;
 }
 .modal-price.range { font-size: 16px; }
+.modal-money {
+  margin: -2px 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.modal-money[hidden] { display: none; }
+.modal-money-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 999px;
+  background: #F7F4FB;
+  border: 1.5px solid #DCCFF0;
+}
+.modal-money .size-tag {
+  background: #EFE9F7;
+  color: #4B2377;
+}
+.modal-money-amt {
+  font-size: 14px;
+  font-weight: 900;
+  color: #221633;
+  white-space: nowrap;
+}
 
 .modal-clerk-bubble {
   display: flex;
@@ -901,16 +993,16 @@ button { font-family: inherit; }
 
     <div class="lang-scroll">
       <div class="lang-row" role="tablist" aria-label="Language">
-        <button type="button" class="lang-btn" data-lang="ko"><span class="flag" aria-hidden="true">🇰🇷</span>한국어</button>
-        <button type="button" class="lang-btn" data-lang="en"><span class="flag" aria-hidden="true">🇺🇸</span>English</button>
-        <button type="button" class="lang-btn" data-lang="ja"><span class="flag" aria-hidden="true">🇯🇵</span>日本語</button>
-        <button type="button" class="lang-btn" data-lang="zh"><span class="flag" aria-hidden="true">🇨🇳</span>中文</button>
-        <button type="button" class="lang-btn" data-lang="vi"><span class="flag" aria-hidden="true">🇻🇳</span>Tiếng Việt</button>
-        <button type="button" class="lang-btn" data-lang="si"><span class="flag" aria-hidden="true">🇱🇰</span>සිංහල</button>
-        <button type="button" class="lang-btn" data-lang="uz"><span class="flag" aria-hidden="true">🇺🇿</span>O'zbekcha</button>
-        <button type="button" class="lang-btn" data-lang="id"><span class="flag" aria-hidden="true">🇮🇩</span>Bahasa Indonesia</button>
-        <button type="button" class="lang-btn" data-lang="th"><span class="flag" aria-hidden="true">🇹🇭</span>ภาษาไทย</button>
-        <button type="button" class="lang-btn" data-lang="ru"><span class="flag" aria-hidden="true">🇷🇺</span>Русский</button>
+        <button type="button" class="lang-btn" data-lang="ko"><img class="flag" src="img/flags/ko.svg" alt="" aria-hidden="true" width="28" height="28"><span class="lang-name">한국어</span></button>
+        <button type="button" class="lang-btn" data-lang="en"><img class="flag" src="img/flags/en.svg" alt="" aria-hidden="true" width="28" height="28"><span class="lang-name">English</span></button>
+        <button type="button" class="lang-btn" data-lang="ja"><img class="flag" src="img/flags/ja.svg" alt="" aria-hidden="true" width="28" height="28"><span class="lang-name">日本語</span></button>
+        <button type="button" class="lang-btn" data-lang="zh"><img class="flag" src="img/flags/zh.svg" alt="" aria-hidden="true" width="28" height="28"><span class="lang-name">中文</span></button>
+        <button type="button" class="lang-btn" data-lang="vi"><img class="flag" src="img/flags/vi.svg" alt="" aria-hidden="true" width="28" height="28"><span class="lang-name">Tiếng Việt</span></button>
+        <button type="button" class="lang-btn" data-lang="si"><img class="flag" src="img/flags/si.svg" alt="" aria-hidden="true" width="28" height="28"><span class="lang-name">සිංහල</span></button>
+        <button type="button" class="lang-btn" data-lang="uz"><img class="flag" src="img/flags/uz.svg" alt="" aria-hidden="true" width="28" height="28"><span class="lang-name">O'zbek</span></button>
+        <button type="button" class="lang-btn" data-lang="id"><img class="flag" src="img/flags/id.svg" alt="" aria-hidden="true" width="28" height="28"><span class="lang-name">Indonesia</span></button>
+        <button type="button" class="lang-btn" data-lang="th"><img class="flag" src="img/flags/th.svg" alt="" aria-hidden="true" width="28" height="28"><span class="lang-name">ไทย</span></button>
+        <button type="button" class="lang-btn" data-lang="ru"><img class="flag" src="img/flags/ru.svg" alt="" aria-hidden="true" width="28" height="28"><span class="lang-name">Русский</span></button>
       </div>
     </div>
   </div>
@@ -972,6 +1064,7 @@ button { font-family: inherit; }
       <span class="modal-pack" id="modal-pack"></span>
       <span class="modal-price" id="modal-price"></span>
     </div>
+    <div class="modal-money" id="modal-money" hidden></div>
     <div class="modal-clerk-bubble">
       <span class="modal-clerk-emoji" aria-hidden="true">🙋‍♀️</span>
       <p class="modal-clerk-note" id="modal-clerk-note"></p>
@@ -1646,101 +1739,179 @@ const EXTRA = {
     greeting: "어서 오세요! 👋 증상을 고르고, 약 화면을 직원에게 보여주세요.",
     steps: ["증상 고르기", "약 고르기", "직원에게 보여주기"],
     adult: "성인", checkStore: "매장 확인", stockWarn: "품절 가능",
+    sizeMedium: "중형", sizeLarge: "대형",
     rulesTitle: "구매 전 꼭 확인하세요",
     photoNote: "사진 안내: 훼스탈플러스정·제일쿨파프는 같은 디자인의 약국 규격 대표 사진이에요(점포 판매 규격과 다를 수 있음). 타이레놀정 160mg·어린이용 타이레놀정 80mg은 생산 중단되어 품절될 수 있어요.",
-    priceNote: "가격은 2026년 CU 편의점 참고가(원)로, 점포·시기에 따라 달라질 수 있어요. 생산 중단된 약은 매장에서 확인해 주세요."
+    priceNote: "가격은 2026년 12월 CU 판매가(원)로, 점포·시기에 따라 달라질 수 있어요. 생산 중단된 약은 매장에서 확인해 주세요."
   },
   en: {
     greeting: "Hello! 👋 Tap your symptom below and show the medicine screen to our staff.",
     steps: ["Pick symptom", "Pick medicine", "Show to staff"],
     adult: "Adult", checkStore: "Check in store", stockWarn: "May be out of stock",
+    sizeMedium: "Medium", sizeLarge: "Large",
     rulesTitle: "Before you buy",
     photoNote: "Photos: Festal Plus and Jeil Cool Pap show a pharmacy-size pack of the same design (store pack sizes may differ). Tylenol 160mg and Children's Tylenol 80mg are discontinued and may be out of stock.",
-    priceNote: "Prices are approximate CU convenience-store reference prices (as of 2026) and may differ by store or time. Discontinued items: check in store."
+    priceNote: "Prices are CU store prices in KRW (as of December 2026) and may differ by store or time. Discontinued items: check in store."
   },
   ja: {
     greeting: "こんにちは！👋 下の症状をタップして、薬を店員に見せてください。",
     steps: ["症状を選ぶ", "薬を選ぶ", "店員に見せる"],
     adult: "大人", checkStore: "店頭で確認", stockWarn: "品切れ注意",
+    sizeMedium: "中判", sizeLarge: "大判",
     rulesTitle: "購入時の注意",
     photoNote: "写真について：フェスタルプラス錠・ジェイルクールパップは同デザインの薬局規格の代表写真です（店舗の規格と異なる場合があります）。タイレノール160mg・子ども用タイレノール80mgは生産終了のため品切れの場合があります。",
-    priceNote: "価格はCUコンビニの参考価格（2026年時点）で、店舗や時期により異なる場合があります。販売終了品は店頭でご確認ください。"
+    priceNote: "価格は2026年12月時点のCU販売価格（ウォン）で、店舗や時期により異なる場合があります。販売終了品は店頭でご確認ください。"
   },
   zh: {
     greeting: "您好！👋 点击下方症状，选好药后把画面给店员看。",
     steps: ["选择症状", "选择药品", "给店员看"],
     adult: "成人", checkStore: "店内确认", stockWarn: "可能缺货",
+    sizeMedium: "中号", sizeLarge: "大号",
     rulesTitle: "购买须知",
     photoNote: "图片说明：乐消加强 (Festal Plus) 和第一冷感镇痛贴 (Jeil Cool Pap) 为同款设计的药房规格代表照片（店内规格可能不同）。泰诺 160mg 和儿童泰诺 80mg 已停产，可能缺货。",
-    priceNote: "价格为 2026 年 CU 便利店参考价，可能因门店或时期而异。已停产商品请在店内确认。"
+    priceNote: "价格为 2026 年 12 月 CU 门店售价（韩元），可能因门店或时期而异。已停产商品请在店内确认。"
   },
   vi: {
     greeting: "Xin chào! 👋 Chạm vào triệu chứng bên dưới rồi cho nhân viên xem màn hình thuốc.",
     steps: ["Chọn triệu chứng", "Chọn thuốc", "Cho nhân viên xem"],
     adult: "Người lớn", checkStore: "Xem tại cửa hàng", stockWarn: "Có thể hết hàng",
+    sizeMedium: "Vừa", sizeLarge: "Lớn",
     rulesTitle: "Lưu ý khi mua",
     photoNote: "Ảnh: Festal Plus và Jeil Cool Pap là bao bì quy cách nhà thuốc cùng thiết kế (quy cách tại cửa hàng có thể khác). Tylenol 160mg và Tylenol trẻ em 80mg đã ngừng sản xuất, có thể hết hàng.",
-    priceNote: "Giá là giá tham khảo tại cửa hàng tiện lợi CU (năm 2026), có thể khác tùy cửa hàng hoặc thời điểm. Sản phẩm ngừng sản xuất: xem tại cửa hàng."
+    priceNote: "Giá là giá bán tại cửa hàng tiện lợi CU (KRW, tháng 12/2026), có thể khác tùy cửa hàng hoặc thời điểm. Sản phẩm ngừng sản xuất: xem tại cửa hàng."
   },
   si: {
     greeting: "ආයුබෝවන්! 👋 පහත ඔබේ රෝග ලක්ෂණය තෝරා, ඖෂධ තිරය සේවකයාට පෙන්වන්න.",
     steps: ["රෝග ලක්ෂණය තෝරන්න", "ඖෂධය තෝරන්න", "සේවකයාට පෙන්වන්න"],
     adult: "වැඩිහිටියන්", checkStore: "වෙළඳසැලේ බලන්න", stockWarn: "තොග නැති විය හැක",
+    sizeMedium: "මධ්‍ය", sizeLarge: "විශාල",
     rulesTitle: "මිලදී ගැනීමට පෙර",
     photoNote: "ඡායාරූප: Festal Plus සහ Jeil Cool Pap යනු එම නිර්මාණයේම ෆාමසි ප්‍රමාණයේ නියෝජිත ඇසුරුම් වේ (වෙළඳසැලේ ප්‍රමාණය වෙනස් විය හැක). Tylenol 160mg සහ ළමා Tylenol 80mg නිෂ්පාදනය නතර කර ඇති බැවින් තොග නැති විය හැක.",
-    priceNote: "මිල ගණන් 2026 CU වෙළඳසැල් සඳහා ආසන්න වශයෙන් පමණි; වෙළඳසැල හෝ කාලය අනුව වෙනස් විය හැක. නිෂ්පාදනය නතර කළ ඖෂධ වෙළඳසැලේ බලන්න."
+    priceNote: "මිල ගණන් 2026 දෙසැම්බර් වන විට CU වෙළඳසැල් මිල (වොන්) වන අතර වෙළඳසැල හෝ කාලය අනුව වෙනස් විය හැක. නිෂ්පාදනය නතර කළ ඖෂධ වෙළඳසැලේ බලන්න."
   },
   uz: {
     greeting: "Salom! 👋 Pastdagi alomatni tanlab, dori ekranini xodimga koʻrsating.",
     steps: ["Alomatni tanlang", "Dorini tanlang", "Xodimga koʻrsating"],
     adult: "Kattalar", checkStore: "Doʻkonda tekshiring", stockWarn: "Tugagan boʻlishi mumkin",
+    sizeMedium: "Oʻrta", sizeLarge: "Katta",
     rulesTitle: "Sotib olishdan oldin",
     photoNote: "Rasmlar: Festal Plus va Jeil Cool Pap — bir xil dizayndagi dorixona oʻlchamidagi namuna qadoq (doʻkondagi oʻlcham boshqacha boʻlishi mumkin). Tylenol 160mg va bolalar Tylenol 80mg ishlab chiqarish toʻxtatilgan, doʻkonda boʻlmasligi mumkin.",
-    priceNote: "Narxlar 2026-yildagi CU doʻkonlari uchun taxminiy maʼlumot boʻlib, doʻkon va vaqtga qarab farq qilishi mumkin. Ishlab chiqarish toʻxtatilgan dorilarni doʻkonda tekshiring."
+    priceNote: "Narxlar 2026-yil dekabr holatiga koʻra CU doʻkon narxlari (von) boʻlib, doʻkon va vaqtga qarab farq qilishi mumkin. Ishlab chiqarish toʻxtatilgan dorilarni doʻkonda tekshiring."
   },
   id: {
     greeting: "Halo! 👋 Ketuk gejala di bawah, lalu tunjukkan layar obat ke staf kami.",
     steps: ["Pilih gejala", "Pilih obat", "Tunjukkan ke staf"],
     adult: "Dewasa", checkStore: "Cek di toko", stockWarn: "Mungkin kosong",
+    sizeMedium: "Sedang", sizeLarge: "Besar",
     rulesTitle: "Sebelum membeli",
     photoNote: "Foto: Festal Plus dan Jeil Cool Pap adalah kemasan ukuran apotek dengan desain sama (ukuran di toko bisa berbeda). Tylenol 160mg dan Tylenol Anak 80mg sudah dihentikan produksinya dan mungkin kosong.",
-    priceNote: "Harga adalah perkiraan referensi toko CU (2026) dan dapat berbeda menurut toko atau waktu. Produk yang dihentikan: cek di toko."
+    priceNote: "Harga adalah harga jual di toko CU (Desember 2026, KRW) dan dapat berbeda menurut toko atau waktu. Produk yang dihentikan: cek di toko."
   },
   th: {
     greeting: "สวัสดี! 👋 แตะอาการด้านล่าง แล้วให้พนักงานดูหน้าจอยานี้",
     steps: ["เลือกอาการ", "เลือกยา", "ให้พนักงานดู"],
     adult: "ผู้ใหญ่", checkStore: "ดูที่หน้าร้าน", stockWarn: "อาจไม่มีสินค้า",
+    sizeMedium: "กลาง", sizeLarge: "ใหญ่",
     rulesTitle: "ข้อควรทราบก่อนซื้อ",
     photoNote: "ภาพ: Festal Plus และ Jeil Cool Pap เป็นภาพตัวอย่างขนาดร้านขายยาที่ดีไซน์เดียวกัน (ขนาดในร้านอาจต่างกัน) Tylenol 160 มก. และ Tylenol เด็ก 80 มก. เลิกผลิตแล้ว อาจไม่มีสินค้าในร้าน",
-    priceNote: "ราคาเป็นราคาอ้างอิงโดยประมาณของร้าน CU (ปี 2026) อาจแตกต่างตามสาขาหรือช่วงเวลา สินค้าที่เลิกผลิต: ดูที่หน้าร้าน"
+    priceNote: "ราคาเป็นราคาขายที่ร้าน CU (ธันวาคม 2026, วอน) อาจแตกต่างตามสาขาหรือช่วงเวลา สินค้าที่เลิกผลิต: ดูที่หน้าร้าน"
   },
   ru: {
     greeting: "Здравствуйте! 👋 Нажмите на симптом ниже и покажите экран с лекарством сотруднику.",
     steps: ["Выберите симптом", "Выберите лекарство", "Покажите сотруднику"],
     adult: "Взрослым", checkStore: "Уточните в магазине", stockWarn: "Может отсутствовать",
+    sizeMedium: "Средний", sizeLarge: "Большой",
     rulesTitle: "Перед покупкой",
     photoNote: "Фото: Festal Plus и Jeil Cool Pap — аптечная упаковка того же дизайна (в магазине размер может отличаться). Tylenol 160 мг и детский Tylenol 80 мг сняты с производства и могут отсутствовать.",
-    priceNote: "Цены — ориентировочные справочные цены CU (2026) и могут отличаться в зависимости от магазина и времени. Снятые с производства товары уточняйте в магазине."
+    priceNote: "Цены — цены продажи в магазинах CU (декабрь 2026 г., вона) и могут отличаться в зависимости от магазина и времени. Снятые с производства товары уточняйте в магазине."
   }
 };
 
-/* ===== Price badges (KRW, approximate CU convenience-store reference, 2026) ===== */
+/* ===== Price badges (KRW, CU store price list, Dec 2026) ===== */
 const PRICES = {
-  "tylenol-500": "≈ ₩3,600",
+  "tylenol-500": [4200],
   "tylenol-160": null,
   "tylenol-80": null,
-  "tylenol-susp": "≈ ₩7,400",
-  "brufen-syrup": "≈ ₩8,000",
-  "bearse": "≈ ₩2,200",
-  "dr-bearse": "≈ ₩2,400",
-  "festal-gold": "≈ ₩2,700",
-  "festal-plus": "≈ ₩2,500",
-  "pancol-a": "≈ ₩3,000",
-  "panpyrin-t": "≈ ₩2,000",
-  "jeil-cool-pap": "₩3,000–3,900",
-  "sinsin-arex": "₩3,300–4,200"
+  "tylenol-susp": [7400],
+  "brufen-syrup": [8000],
+  "bearse": [2200],
+  "dr-bearse": [2400],
+  "festal-gold": [3100],
+  "festal-plus": [2900],
+  "pancol-a": [3500],
+  "panpyrin-t": [2000],
+  "jeil-cool-pap": [3500],
+  "sinsin-arex": [3700, 3900]
 };
 const STOCK_WARN = new Set(["tylenol-160", "tylenol-80"]);
+
+/* Greedy KRW breakdown: 5000 bill, 1000 bill, 500 coin, 100 coin */
+function greedyMoney(amount) {
+  const out = [];
+  [5000, 1000, 500, 100].forEach(function (v) {
+    while (amount >= v) { out.push(v); amount -= v; }
+  });
+  return out;
+}
+
+function fmtWon(n) {
+  return "₩" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+const SVG_FONT = "Pretendard, -apple-system, Arial, sans-serif";
+
+function moneySvg(v) {
+  if (v === 5000) {
+    return '<svg class="money money-bill bill-5000" viewBox="0 0 34 18" aria-hidden="true" focusable="false">' +
+      '<rect x="0.8" y="0.8" width="32.4" height="16.4" rx="2.6" fill="#FCE4CE" stroke="#F08A4B" stroke-width="1.5"/>' +
+      '<rect x="3.4" y="3.4" width="27.2" height="11.2" rx="1.5" fill="none" stroke="#F08A4B" stroke-width="0.7" opacity="0.6"/>' +
+      '<circle cx="5.4" cy="9" r="0.9" fill="#F08A4B"/>' +
+      '<circle cx="28.6" cy="9" r="0.9" fill="#F08A4B"/>' +
+      '<text x="17" y="11.9" text-anchor="middle" font-size="7.6" font-weight="900" fill="#9A4A17" font-family="' + SVG_FONT + '">5000</text>' +
+      '</svg>';
+  }
+  if (v === 1000) {
+    return '<svg class="money money-bill bill-1000" viewBox="0 0 34 18" aria-hidden="true" focusable="false">' +
+      '<rect x="0.8" y="0.8" width="32.4" height="16.4" rx="2.6" fill="#DCF0FC" stroke="#5AA9E6" stroke-width="1.5"/>' +
+      '<rect x="3.4" y="3.4" width="27.2" height="11.2" rx="1.5" fill="none" stroke="#5AA9E6" stroke-width="0.7" opacity="0.6"/>' +
+      '<circle cx="5.4" cy="9" r="0.9" fill="#5AA9E6"/>' +
+      '<circle cx="28.6" cy="9" r="0.9" fill="#5AA9E6"/>' +
+      '<text x="17" y="11.9" text-anchor="middle" font-size="7.6" font-weight="900" fill="#145C8E" font-family="' + SVG_FONT + '">1000</text>' +
+      '</svg>';
+  }
+  if (v === 500) {
+    return '<svg class="money money-coin coin-500" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">' +
+      '<circle cx="10" cy="10" r="9.2" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.4"/>' +
+      '<circle cx="10" cy="10" r="6.9" fill="none" stroke="#94A3B8" stroke-width="0.7" opacity="0.7"/>' +
+      '<text x="10" y="12.3" text-anchor="middle" font-size="6.3" font-weight="900" fill="#334155" font-family="' + SVG_FONT + '">500</text>' +
+      '</svg>';
+  }
+  return '<svg class="money money-coin coin-100" viewBox="0 0 17 17" width="17" height="17" aria-hidden="true" focusable="false">' +
+    '<circle cx="8.5" cy="8.5" r="7.7" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.3"/>' +
+    '<circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="#94A3B8" stroke-width="0.6" opacity="0.65"/>' +
+    '<text x="8.5" y="10.6" text-anchor="middle" font-size="5.4" font-weight="900" fill="#334155" font-family="' + SVG_FONT + '">100</text>' +
+    '</svg>';
+}
+
+function moneyRow(amount) {
+  const row = el("span", "money-row");
+  row.setAttribute("aria-label", fmtWon(amount));
+  greedyMoney(amount).forEach(function (v) {
+    row.insertAdjacentHTML("beforeend", moneySvg(v));
+  });
+  return row;
+}
+
+function priceInfo(med) {
+  const arr = PRICES[med.id];
+  const ex = EXTRA[lang];
+  if (!arr) return { check: true, text: ex.checkStore, options: [] };
+  const labels = arr.length > 1 ? [ex.sizeMedium, ex.sizeLarge] : [null];
+  const options = arr.map(function (amt, i) {
+    return { amount: amt, text: fmtWon(amt), label: labels[i] || null };
+  });
+  return { check: false, options: options, text: options.map(function (o) { return o.text; }).join(" · ") };
+}
 
 const FILTERS = [
   { key: "all", emoji: "✨" },
@@ -1798,12 +1969,6 @@ function matchesFilter(m) {
   return m.cat === activeFilter;
 }
 
-function priceFor(m) {
-  const p = PRICES[m.id];
-  if (!p) return { text: EXTRA[lang].checkStore, cls: " check" };
-  if (p.indexOf("–") !== -1 || p.indexOf("~") !== -1) return { text: p, cls: " range" };
-  return { text: p, cls: "" };
-}
 
 function renderSteps(t) {
   const wrap = document.getElementById("ui-steps");
@@ -1871,10 +2036,22 @@ function openModal(med) {
   document.getElementById("modal-ko-name").textContent = med.ko;
   document.getElementById("modal-pack").textContent = lang === "ko" ? med.packKo : med.packKo + " · " + med.pack[lang];
   document.getElementById("modal-en-name").textContent = (lang === "ko" ? "" : med.name[lang] + " · ") + (med.kid ? "👶 " + t.kidTag : "🧑 " + ex.adult);
-  const price = priceFor(med);
+  const info = priceInfo(med);
   const priceEl = document.getElementById("modal-price");
-  priceEl.textContent = price.text;
-  priceEl.className = "modal-price" + price.cls;
+  priceEl.textContent = info.text;
+  priceEl.className = "modal-price" + (info.check ? " check" : (info.options.length > 1 ? " range" : ""));
+  const moneyEl = document.getElementById("modal-money");
+  moneyEl.replaceChildren();
+  moneyEl.hidden = info.check;
+  if (!info.check) {
+    info.options.forEach(function (o) {
+      const line = el("div", "modal-money-line");
+      if (o.label) line.appendChild(el("span", "size-tag", o.label));
+      line.appendChild(moneyRow(o.amount));
+      if (o.label) line.appendChild(el("span", "modal-money-amt", o.text));
+      moneyEl.appendChild(line);
+    });
+  }
   document.getElementById("modal-clerk-note").textContent = t.modalClerk;
   const closeBtn = document.getElementById("modal-close");
   closeBtn.textContent = t.modalClose;
@@ -1930,8 +2107,20 @@ function renderGrid(t) {
     img.loading = "lazy";
     stage.appendChild(img);
 
-    const price = priceFor(m);
-    const badge = el("span", "price-badge" + price.cls, price.text);
+    const info = priceInfo(m);
+    if (!info.check && info.options.length > 1) stage.classList.add("has-multi");
+    const badge = el("div", "price-badge" + (info.check ? " check" : (info.options.length > 1 ? " multi" : "")));
+    if (info.check) {
+      badge.textContent = info.text;
+    } else {
+      info.options.forEach(function (o) {
+        const line = el("div", "price-line");
+        if (o.label) line.appendChild(el("span", "size-tag", o.label));
+        line.appendChild(moneyRow(o.amount));
+        line.appendChild(el("span", "price-main", o.text));
+        badge.appendChild(line);
+      });
+    }
     stage.appendChild(badge);
 
     card.appendChild(stage);
